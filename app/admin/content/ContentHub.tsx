@@ -20,7 +20,7 @@ type SubTab =
 
 const TABS: { key: SubTab; label: string }[] = [
   { key: "news", label: "News" },
-  { key: "galerien", label: "Beiträge / Galerien" },
+  { key: "galerien", label: "Galerien" },
   { key: "partner", label: "Partner" },
   { key: "vorstand", label: "Vorstand" },
   { key: "mitglieder", label: "Mitgliederlisten" },

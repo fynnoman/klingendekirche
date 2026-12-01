@@ -8,9 +8,10 @@ import { formatEUR } from "@/lib/tickets/types";
 import EventEditor from "./EventEditor";
 import OrderDetailPanel from "./OrderDetailPanel";
 import ContentHub from "./content/ContentHub";
+import GalleryEditor from "./content/GalleryEditor";
 import { adminDelete, adminPost, AdminFetchError } from "@/lib/adminFetch";
 
-type Tab = "konzerte" | "bestellungen" | "inhalte";
+type Tab = "konzerte" | "galerien" | "archiv" | "bestellungen" | "inhalte";
 
 const STATUS_LABEL: Record<string, string> = {
   pending: "Wartet auf Zahlung",
@@ -216,6 +217,8 @@ export default function AdminDashboard({
           <nav className="inline-flex rounded-full border border-royal-700/15 bg-white p-1 text-[13px]">
             {([
               ["konzerte", "Konzerte"],
+              ["galerien", "Galerien"],
+              ["archiv", "Archiv"],
               ["bestellungen", "Bestellungen"],
               ["inhalte", "Inhalte"]
             ] as const).map(([key, label]) => (
@@ -447,6 +450,163 @@ export default function AdminDashboard({
                       </tr>
                     );
                   })}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
+        {tab === "galerien" && (
+          <div className="mt-10">
+            <GalleryEditor />
+          </div>
+        )}
+
+        {tab === "archiv" && (
+          <>
+            <div className="mt-12 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="display text-2xl text-royal-800 sm:text-3xl">
+                Archiv ({events.filter((e) => e.archived || e.date < todayIso).length})
+              </h2>
+              <div className="text-[12.5px] text-neutral-500">
+                Vergangene und archivierte Konzerte
+              </div>
+            </div>
+
+            <div className="mt-6 overflow-hidden rounded-2xl border border-royal-700/10 bg-white">
+              <table className="w-full text-[13px]">
+                <thead>
+                  <tr className="bg-cream-100/70 text-left text-[11px] font-semibold uppercase tracking-wider text-neutral-600">
+                    <th className="px-4 py-3">Datum</th>
+                    <th className="px-4 py-3">Konzert</th>
+                    <th className="px-4 py-3">Preis</th>
+                    <th className="px-4 py-3">Plätze</th>
+                    <th className="px-4 py-3">Umsatz</th>
+                    <th className="px-4 py-3">Status</th>
+                    <th className="px-4 py-3 text-right">Aktion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {events.filter((e) => e.archived || e.date < todayIso).length === 0 && (
+                    <tr>
+                      <td colSpan={7} className="px-4 py-10 text-center text-neutral-500">
+                        Noch keine vergangenen oder archivierten Konzerte.
+                      </td>
+                    </tr>
+                  )}
+                  {events
+                    .filter((e) => e.archived || e.date < todayIso)
+                    .map((e) => {
+                      const daysUntil = Math.ceil(
+                        (new Date(e.date + "T00:00:00Z").getTime() - Date.now()) /
+                          (1000 * 60 * 60 * 24)
+                      );
+                      const revenue = revenueByEvent.get(e.id) ?? 0;
+                      return (
+                        <tr key={e.id} className="border-t border-royal-700/8 align-top">
+                          <td className="px-4 py-3 whitespace-nowrap">
+                            <div className="text-neutral-700">{e.date}</div>
+                            <div className="text-[11px] text-neutral-500">
+                              vor {Math.abs(daysUntil)} Tagen
+                            </div>
+                            {e.time && (
+                              <div className="text-[11px] text-neutral-500">{e.time}</div>
+                            )}
+                          </td>
+                          <td className="px-4 py-3">
+                            <div className="text-royal-800">{e.title_de}</div>
+                            <div className="mt-1 flex flex-wrap gap-1">
+                              {e.archived && (
+                                <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] uppercase tracking-wider text-neutral-500">
+                                  archiviert
+                                </span>
+                              )}
+                            </div>
+                          </td>
+                          <td className="px-4 py-3">
+                            {e.price_cents > 0 ? (
+                              <>
+                                <div>{formatEUR(e.price_cents, "de")}</div>
+                                {e.price_reduced_cents && e.price_reduced_cents > 0 && (
+                                  <div className="text-[11px] text-neutral-500">
+                                    erm. {formatEUR(e.price_reduced_cents, "de")}
+                                  </div>
+                                )}
+                              </>
+                            ) : (
+                              "—"
+                            )}
+                          </td>
+                          <td className="px-4 py-3 text-neutral-700">
+                            {e.capacity > 0 ? (
+                              <>{e.seats_sold} / {e.capacity}</>
+                            ) : (
+                              "—"
+                            )}
+                          </td>
+                          <td className="px-4 py-3 text-neutral-700">
+                            {revenue > 0 ? formatEUR(revenue, "de") : "—"}
+                          </td>
+                          <td className="px-4 py-3">
+                            {e.archived ? (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2.5 py-1 text-[11px] font-medium text-neutral-600">
+                                archiviert
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-cream-100 px-2.5 py-1 text-[11px] font-medium text-neutral-600">
+                                vergangen
+                              </span>
+                            )}
+                          </td>
+                          <td className="px-4 py-3 text-right">
+                            <div className="flex flex-wrap justify-end gap-2">
+                              {e.capacity > 0 && e.seats_sold > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => downloadCsv(e.id, e.title_de)}
+                                  className="rounded-full border border-royal-700/15 bg-white px-3 py-1.5 text-[11px] font-semibold text-royal-800 transition hover:border-gold-300"
+                                >
+                                  CSV
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => setEditing(e)}
+                                className="rounded-full border border-royal-700/15 bg-white px-3 py-1.5 text-[11px] font-semibold text-royal-800 transition hover:border-gold-300"
+                              >
+                                Bearbeiten
+                              </button>
+                              {e.archived ? (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() => unarchiveEvent(e)}
+                                    className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-semibold text-emerald-700 transition hover:bg-emerald-100"
+                                  >
+                                    Reaktivieren
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => permanentlyDeleteEvent(e.id)}
+                                    className="rounded-full border border-royal-700/15 bg-white px-3 py-1.5 text-[11px] font-semibold text-neutral-700 transition hover:border-rose-300 hover:text-rose-700"
+                                  >
+                                    Löschen
+                                  </button>
+                                </>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => archiveEvent(e.id)}
+                                  className="rounded-full border border-royal-700/15 bg-white px-3 py-1.5 text-[11px] font-semibold text-royal-800 transition hover:border-rose-300 hover:text-rose-700"
+                                >
+                                  Archivieren
+                                </button>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
                 </tbody>
               </table>
             </div>
