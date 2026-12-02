@@ -2,6 +2,7 @@ import PageHero from "@/components/PageHero";
 import AdminLoginForm from "./AdminLoginForm";
 
 export const metadata = { title: "Admin" };
+export const dynamic = "force-dynamic";
 
 export default function AdminLoginPage() {
   return (
