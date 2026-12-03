@@ -7,6 +7,36 @@ import {
   upsertNews
 } from "@/lib/content/queries";
 import type { NewsInput } from "@/lib/content/types";
+import { translateText, translateHtml } from "@/lib/translate";
+
+async function autofillEn(input: NewsInput): Promise<NewsInput> {
+  const needs = {
+    title: !input.title_en && !!input.title_de,
+    excerpt: !input.excerpt_en && !!input.excerpt_de,
+    body: !input.body_en && !!input.body_de,
+    category: !input.category_en && !!input.category_de
+  };
+  if (!needs.title && !needs.excerpt && !needs.body && !needs.category)
+    return input;
+  try {
+    const [title_en, excerpt_en, body_en, category_en] = await Promise.all([
+      needs.title ? translateText(input.title_de) : Promise.resolve(input.title_en ?? null),
+      needs.excerpt ? translateText(input.excerpt_de) : Promise.resolve(input.excerpt_en ?? null),
+      needs.body ? translateHtml(input.body_de) : Promise.resolve(input.body_en ?? null),
+      needs.category ? translateText(input.category_de) : Promise.resolve(input.category_en ?? null)
+    ]);
+    return {
+      ...input,
+      title_en: title_en ?? input.title_en ?? null,
+      excerpt_en: excerpt_en ?? input.excerpt_en ?? null,
+      body_en: body_en ?? input.body_en ?? null,
+      category_en: category_en ?? input.category_en ?? null
+    };
+  } catch (err) {
+    console.warn("[translate] news autofill failed:", err);
+    return input;
+  }
+}
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -65,7 +95,8 @@ export async function POST(req: Request) {
   const normalized = normalize(body);
   if ("error" in normalized)
     return NextResponse.json({ ok: false, error: normalized.error }, { status: 400 });
-  const saved = await upsertNews(normalized);
+  const withEn = await autofillEn(normalized);
+  const saved = await upsertNews(withEn);
   return NextResponse.json({ ok: true, item: saved });
 }
 

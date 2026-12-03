@@ -148,6 +148,30 @@ export async function listPublicGalleries(): Promise<GalleryRow[]> {
   return rows.map(mapGallery);
 }
 
+export async function listCurrentYearGalleries(): Promise<GalleryRow[]> {
+  const q = sql();
+  const rows = (await q`
+    SELECT * FROM galleries
+    WHERE archived = FALSE
+      AND date IS NOT NULL
+      AND EXTRACT(YEAR FROM date) = EXTRACT(YEAR FROM CURRENT_DATE)
+    ORDER BY date DESC, sort_order ASC
+  `) as Row[];
+  return rows.map(mapGallery);
+}
+
+export async function listPastYearGalleries(): Promise<GalleryRow[]> {
+  const q = sql();
+  const rows = (await q`
+    SELECT * FROM galleries
+    WHERE archived = FALSE
+      AND date IS NOT NULL
+      AND EXTRACT(YEAR FROM date) < EXTRACT(YEAR FROM CURRENT_DATE)
+    ORDER BY date DESC, sort_order ASC
+  `) as Row[];
+  return rows.map(mapGallery);
+}
+
 export async function getGalleryById(id: string): Promise<GalleryRow | null> {
   const q = sql();
   const rows = (await q`SELECT * FROM galleries WHERE id = ${id} LIMIT 1`) as Row[];

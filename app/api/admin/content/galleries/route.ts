@@ -12,6 +12,54 @@ import type {
   GalleryImageInput,
   GalleryInput
 } from "@/lib/content/types";
+import { translateText, translateHtml } from "@/lib/translate";
+
+async function autofillEn(input: GalleryInput): Promise<GalleryInput> {
+  const needs = {
+    title: !input.title_en && !!input.title_de,
+    excerpt: !input.excerpt_en && !!input.excerpt_de,
+    body: !input.body_en && !!input.body_de
+  };
+  if (!needs.title && !needs.excerpt && !needs.body) return input;
+  try {
+    const [title_en, excerpt_en, body_en] = await Promise.all([
+      needs.title ? translateText(input.title_de) : Promise.resolve(input.title_en ?? null),
+      needs.excerpt ? translateText(input.excerpt_de) : Promise.resolve(input.excerpt_en ?? null),
+      needs.body ? translateHtml(input.body_de) : Promise.resolve(input.body_en ?? null)
+    ]);
+    return {
+      ...input,
+      title_en: title_en ?? input.title_en ?? null,
+      excerpt_en: excerpt_en ?? input.excerpt_en ?? null,
+      body_en: body_en ?? input.body_en ?? null
+    };
+  } catch (err) {
+    console.warn("[translate] gallery autofill failed:", err);
+    return input;
+  }
+}
+
+async function autofillImageCaptions(
+  images: GalleryImageInput[]
+): Promise<GalleryImageInput[]> {
+  const toTranslate = images
+    .map((img, i) => ({ i, img }))
+    .filter(({ img }) => img.caption_de && !img.caption_en);
+  if (toTranslate.length === 0) return images;
+  try {
+    const translated = await Promise.all(
+      toTranslate.map(({ img }) => translateText(img.caption_de))
+    );
+    const out = images.map((img) => ({ ...img }));
+    toTranslate.forEach(({ i }, k) => {
+      out[i].caption_en = translated[k] ?? null;
+    });
+    return out;
+  } catch (err) {
+    console.warn("[translate] gallery caption autofill failed:", err);
+    return images;
+  }
+}
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -85,12 +133,14 @@ export async function POST(req: Request) {
   const normalized = normalize(body);
   if ("error" in normalized)
     return NextResponse.json({ ok: false, error: normalized.error }, { status: 400 });
-  const saved = await upsertGallery(normalized);
+  const withEn = await autofillEn(normalized);
+  const saved = await upsertGallery(withEn);
 
-  const images = normalizeImages(body).map((img) => ({
+  const rawImages = normalizeImages(body).map((img) => ({
     ...img,
     gallery_id: saved.id
   }));
+  const images = await autofillImageCaptions(rawImages);
   await replaceGalleryImages(saved.id, images);
 
   return NextResponse.json({

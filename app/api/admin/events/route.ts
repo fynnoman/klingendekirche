@@ -10,6 +10,36 @@ import {
   updateEvent
 } from "@/lib/tickets/queries";
 import { slugifyTitle, type EventCategory, type EventInput } from "@/lib/tickets/types";
+import { translateText } from "@/lib/translate";
+
+async function autofillEn(input: EventInput): Promise<EventInput> {
+  const needs = {
+    title: !input.title_en && !!input.title_de,
+    subtitle: !input.subtitle_en && !!input.subtitle_de,
+    venue: !input.venue_en && !!input.venue_de,
+    description: !input.description_en && !!input.description_de
+  };
+  if (!needs.title && !needs.subtitle && !needs.venue && !needs.description)
+    return input;
+  try {
+    const [title_en, subtitle_en, venue_en, description_en] = await Promise.all([
+      needs.title ? translateText(input.title_de) : Promise.resolve(input.title_en ?? null),
+      needs.subtitle ? translateText(input.subtitle_de) : Promise.resolve(input.subtitle_en ?? null),
+      needs.venue ? translateText(input.venue_de) : Promise.resolve(input.venue_en ?? null),
+      needs.description ? translateText(input.description_de) : Promise.resolve(input.description_en ?? null)
+    ]);
+    return {
+      ...input,
+      title_en: title_en ?? input.title_en ?? null,
+      subtitle_en: subtitle_en ?? input.subtitle_en ?? null,
+      venue_en: venue_en ?? input.venue_en ?? null,
+      description_en: description_en ?? input.description_en ?? null
+    };
+  } catch (err) {
+    console.warn("[translate] event autofill failed:", err);
+    return input;
+  }
+}
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -119,7 +149,8 @@ export async function POST(req: Request) {
     id = `${id}-${Math.random().toString(36).slice(2, 6)}`;
   }
 
-  const created = await insertEvent(id, normalized);
+  const withEn = await autofillEn(normalized);
+  const created = await insertEvent(id, withEn);
   return NextResponse.json({ ok: true, event: created });
 }
 
@@ -144,7 +175,8 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ ok: false, error: normalized.error }, { status: 400 });
   }
 
-  const updated = await updateEvent(id, normalized);
+  const withEn = await autofillEn(normalized);
+  const updated = await updateEvent(id, withEn);
   if (!updated) {
     return NextResponse.json({ ok: false, error: "not_found" }, { status: 404 });
   }

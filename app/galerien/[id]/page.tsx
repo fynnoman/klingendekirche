@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import PageHero from "@/components/PageHero";
+import PageHeroLocalized from "@/components/PageHeroLocalized";
+import GalleryBody from "@/components/GalleryBody";
 import { getGalleryById, listGalleryImages } from "@/lib/content/queries";
 import GallerySwiper from "./GallerySwiper";
 
@@ -15,6 +16,13 @@ export async function generateMetadata({
   return { title: g?.title_de ?? "Beitrag" };
 }
 
+function dateLabel(iso: string, lang: "de" | "en") {
+  return new Date(iso + "T00:00:00Z").toLocaleDateString(
+    lang === "en" ? "en-GB" : "de-DE",
+    { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" }
+  );
+}
+
 export default async function GalleryDetailPage({
   params
 }: {
@@ -25,33 +33,28 @@ export default async function GalleryDetailPage({
   if (!gallery || gallery.archived) notFound();
 
   const images = await listGalleryImages(id).catch(() => []);
-  const dateLabel = gallery.date
-    ? new Date(gallery.date + "T00:00:00Z").toLocaleDateString("de-DE", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC"
-      })
-    : null;
 
   return (
     <>
-      <PageHero
-        eyebrow={dateLabel ?? "Beitrag"}
-        title={gallery.title_de}
-        subtitle={gallery.excerpt_de ?? undefined}
+      <PageHeroLocalized
+        eyebrow={
+          gallery.date
+            ? { de: dateLabel(gallery.date, "de"), en: dateLabel(gallery.date, "en") }
+            : { de: "Beitrag", en: "Post" }
+        }
+        title={{ de: gallery.title_de, en: gallery.title_en }}
+        subtitle={
+          gallery.excerpt_de || gallery.excerpt_en
+            ? { de: gallery.excerpt_de ?? "", en: gallery.excerpt_en }
+            : undefined
+        }
       />
 
       <section className="py-14">
         <div className="container-rail">
           {images.length > 0 && <GallerySwiper images={images} />}
 
-          {gallery.body_de && (
-            <article
-              className="prose-gallery mx-auto mt-10 max-w-3xl text-[16px] leading-relaxed text-neutral-800"
-              dangerouslySetInnerHTML={{ __html: gallery.body_de }}
-            />
-          )}
+          <GalleryBody body_de={gallery.body_de} body_en={gallery.body_en} />
         </div>
       </section>
 
