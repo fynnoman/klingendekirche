@@ -49,6 +49,7 @@ export const NAV: { labelKey: string; href: string }[] = [
   { labelKey: "nav.start", href: "/" },
   { labelKey: "nav.termine", href: "/termine" },
   { labelKey: "nav.mitgliedschaft", href: "/mitgliedschaft" },
+  { labelKey: "nav.spenden", href: "/spenden" },
   { labelKey: "nav.orgel", href: "/orgel" },
   { labelKey: "nav.verein", href: "/verein" },
   { labelKey: "nav.galerien", href: "/galerien" },

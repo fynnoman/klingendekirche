@@ -13,6 +13,7 @@ export const UI: Record<string, TR> = {
   "nav.start": { de: "Start", en: "Home" },
   "nav.termine": { de: "Termine", en: "Events" },
   "nav.mitgliedschaft": { de: "Mitgliedschaft", en: "Membership" },
+  "nav.spenden": { de: "Spenden", en: "Donate" },
   "nav.orgel": { de: "Orgel", en: "Organ" },
   "nav.verein": { de: "Verein", en: "Association" },
   "nav.galerien": { de: "Galerien", en: "Galleries" },
