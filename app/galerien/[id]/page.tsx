@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import PageHeroLocalized from "@/components/PageHeroLocalized";
 import GalleryBody from "@/components/GalleryBody";
+import GalleryThumbnails from "@/components/GalleryThumbnails";
 import { getGalleryById, listGalleryImages } from "@/lib/content/queries";
-import GallerySwiper from "./GallerySwiper";
 
 export const dynamic = "force-dynamic";
 
@@ -52,9 +52,16 @@ export default async function GalleryDetailPage({
 
       <section className="py-14">
         <div className="container-rail">
-          {images.length > 0 && <GallerySwiper images={images} />}
-
           <GalleryBody body_de={gallery.body_de} body_en={gallery.body_en} />
+
+          {images.length > 0 && (
+            <div className="mt-12 border-t border-royal-700/10 pt-10">
+              <h2 className="mb-6 text-xs uppercase tracking-[0.18em] text-neutral-500">
+                Bilder
+              </h2>
+              <GalleryThumbnails images={images} />
+            </div>
+          )}
         </div>
       </section>
 

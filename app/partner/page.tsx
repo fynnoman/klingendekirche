@@ -1,7 +1,7 @@
-import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import FadeIn from "@/components/FadeIn";
 import { listPublicPartners } from "@/lib/content/queries";
+import { SITE } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Partner und Förderer" };
@@ -77,9 +77,20 @@ export default async function PartnerPage() {
                 Kompositionswettbewerbs finden wir gemeinsam ein passendes
                 Engagement.
               </p>
-              <Link href="/kontakt" className="btn-primary mt-6">
-                Gespräch vereinbaren
-              </Link>
+              <div className="mt-6 flex flex-col gap-3 text-base text-royal-800 sm:flex-row sm:items-center sm:gap-8">
+                <a
+                  href={`tel:${SITE.phoneHref}`}
+                  className="font-medium hover:text-gold-700"
+                >
+                  {SITE.phone}
+                </a>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="font-medium hover:text-gold-700"
+                >
+                  {SITE.email}
+                </a>
+              </div>
             </div>
           </FadeIn>
         </div>
