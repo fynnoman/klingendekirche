@@ -70,7 +70,7 @@ function layout(title: string, bodyHtml: string) {
     ${bodyHtml}
     <div style="height:1px;background:#C59F4A;opacity:0.2;margin:32px 0 20px;"></div>
     <p style="font-size:12px;color:#777;line-height:1.6;">
-      Förderverein Klingende Kirche Saarlouis-Lisdorf e.V.<br>
+      Förderverein „Klingende Kirche“ Saarlouis-Lisdorf e.V.<br>
       Weißdornflur 9 · 66740 Saarlouis-Lisdorf<br>
       <a href="mailto:${replyTo()}" style="color:#141E4E;">${replyTo()}</a>
     </p>
@@ -123,7 +123,7 @@ export async function sendOrderReceivedToCustomer(
 
     <p style="font-size:14px;color:#555;line-height:1.6;margin-top:24px;">
       Herzlichen Dank für Ihre Unterstützung.<br>
-      Ihr Förderverein Klingende Kirche
+      Ihr Förderverein „Klingende Kirche“
     </p>
     `
   );
@@ -269,7 +269,7 @@ export async function sendPaymentConfirmedToCustomer(
 
     <p style="font-size:14px;color:#555;line-height:1.6;margin-top:24px;">
       Wir freuen uns auf Ihren Besuch.<br>
-      Ihr Förderverein Klingende Kirche
+      Ihr Förderverein „Klingende Kirche“
     </p>
     `
   );

@@ -23,15 +23,15 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Förderverein Klingende Kirche Saarlouis-Lisdorf e.V.",
+    default: "Förderverein „Klingende Kirche“ Saarlouis-Lisdorf e.V.",
     template: "%s · Klingende Kirche Lisdorf"
   },
   description:
-    "Konzerte, Orgelmusik und Kirchenmusik aus Saarlouis-Lisdorf. Der Förderverein Klingende Kirche pflegt die MAYER-Orgel und ein international beachtetes Programm.",
+    "Konzerte, Orgelmusik und Kirchenmusik aus Saarlouis-Lisdorf. Der Förderverein „Klingende Kirche“ pflegt die MAYER-Orgel und ein international beachtetes Programm.",
   openGraph: {
     type: "website",
     locale: "de_DE",
-    title: "Förderverein Klingende Kirche Saarlouis-Lisdorf e.V.",
+    title: "Förderverein „Klingende Kirche“ Saarlouis-Lisdorf e.V.",
     description:
       "Konzerte, Orgelakademie, Kompositionswettbewerb. Kirchenmusik aus Lisdorf seit 1993."
   }

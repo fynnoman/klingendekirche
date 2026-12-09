@@ -47,7 +47,7 @@ function initialState(ev: EventRow | null): FormState {
       subtitle_en: "",
       date: "",
       time: "",
-      venue_de: "Kath. Pfarrkirche St. Crispinus und Crispinianus, Lisdorf",
+      venue_de: "Kath. Pfarrkirche St. Crispinus und St. Crispinianus, Lisdorf",
       venue_en: "",
       description_de: "",
       description_en: "",

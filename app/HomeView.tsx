@@ -76,7 +76,10 @@ export default function HomeView({
 
                 {featured.subtitle_de && (
                   <FadeIn delay={0.1}>
-                    <p className="mt-6 max-w-xl text-lg italic leading-snug text-neutral-700 sm:text-xl">
+                    <p
+                      className="mt-6 max-w-xl text-lg italic leading-snug text-neutral-700 sm:text-xl"
+                      style={{ whiteSpace: "pre-line" }}
+                    >
                       {eventText(featured.subtitle_de, featured.subtitle_en, lang)}
                     </p>
                   </FadeIn>

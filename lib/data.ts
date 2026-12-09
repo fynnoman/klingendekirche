@@ -1,9 +1,9 @@
 import type { TR } from "./i18n";
 
 export const SITE = {
-  name: "Förderverein Klingende Kirche",
+  name: "Förderverein „Klingende Kirche“",
   nameLong: {
-    de: "Förderverein Klingende Kirche Saarlouis-Lisdorf e.V.",
+    de: "Förderverein „Klingende Kirche“ Saarlouis-Lisdorf e.V.",
     en: "Klingende Kirche Association Saarlouis-Lisdorf e.V."
   } as TR,
   short: "Klingende Kirche",
@@ -25,7 +25,7 @@ export const SITE = {
   },
   church: {
     name: {
-      de: "Kath. Pfarrkirche St. Crispinus und Crispinianus",
+      de: "Kath. Pfarrkirche St. Crispinus und St. Crispinianus",
       en: "Catholic parish church St. Crispinus and Crispinianus"
     } as TR,
     street: "Großstraße",
@@ -34,7 +34,7 @@ export const SITE = {
   bank: {
     name: "Kreissparkasse Saarlouis",
     holder: {
-      de: "Förderverein Klingende Kirche Saarlouis-Lisdorf e.V.",
+      de: "Förderverein „Klingende Kirche“ Saarlouis-Lisdorf e.V.",
       en: "Klingende Kirche Association Saarlouis-Lisdorf e.V."
     } as TR,
     iban: "DE04 5935 0110 0074 3005 00",
@@ -117,7 +117,7 @@ export const NEWS: NewsItem[] = [
     },
     body: [
       {
-        de: "Der Förderverein Klingende Kirche Saarlouis-Lisdorf e.V. hat den Einbau eines 32-Fuß-Registers für die MAYER-Orgel der Lisdorfer Kirche beschlossen und umgesetzt.",
+        de: "Der Förderverein „Klingende Kirche“ Saarlouis-Lisdorf e.V. hat den Einbau eines 32-Fuß-Registers für die MAYER-Orgel der Lisdorfer Kirche beschlossen und umgesetzt.",
         en: "The Klingende Kirche Association Saarlouis-Lisdorf e.V. has decided upon and installed a 32-foot stop for the MAYER organ of the Lisdorf church."
       },
       {
@@ -142,7 +142,7 @@ export const NEWS: NewsItem[] = [
     },
     body: [
       {
-        de: "Der Förderverein Klingende Kirche Saarlouis-Lisdorf e.V. lebt vom ehrenamtlichen Engagement seiner Mitglieder.",
+        de: "Der Förderverein „Klingende Kirche“ Saarlouis-Lisdorf e.V. lebt vom ehrenamtlichen Engagement seiner Mitglieder.",
         en: "The Klingende Kirche Association Saarlouis-Lisdorf e.V. thrives on the voluntary commitment of its members."
       },
       {

@@ -44,7 +44,7 @@ export default function SpendenPage() {
           "Programme booklets, musical scores and artistic fees"
         ]
       : [
-          "Konzerte und Kirchenmusik in St. Crispinus und Crispinianus",
+          "Konzerte und Kirchenmusik in St. Crispinus und St. Crispinianus",
           "Erhalt und Pflege der Orgel",
           "Europäische Orgelakademie und Nachwuchsförderung",
           "Programmhefte, Noten und Honorare für Künstlerinnen und Künstler"

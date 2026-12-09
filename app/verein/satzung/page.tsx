@@ -54,11 +54,11 @@ export default function SatzungPage() {
       : [
           {
             title: "§ 1 Name, Sitz und Geschäftsjahr",
-            body: "Der Verein führt den Namen „Förderverein Klingende Kirche Saarlouis-Lisdorf e.V.“ und ist im Vereinsregister des Amtsgerichts Saarlouis eingetragen. Er hat seinen Sitz in Saarlouis. Das Geschäftsjahr ist das Kalenderjahr."
+            body: "Der Verein führt den Namen „Förderverein „Klingende Kirche“ Saarlouis-Lisdorf e.V.“ und ist im Vereinsregister des Amtsgerichts Saarlouis eingetragen. Er hat seinen Sitz in Saarlouis. Das Geschäftsjahr ist das Kalenderjahr."
           },
           {
             title: "§ 2 Zweck des Vereins",
-            body: "Zweck des Vereins ist die Förderung der Kirchenmusik in der katholischen Pfarrkirche St. Crispinus und Crispinianus, Saarlouis-Lisdorf. Dazu zählen insbesondere die Pflege und der Unterhalt der MAYER-Orgel, die Veranstaltung kirchenmusikalischer Konzerte sowie die Förderung der Orgelakademie und des Orgel-Kompositionswettbewerbs."
+            body: "Zweck des Vereins ist die Förderung der Kirchenmusik in der katholischen Pfarrkirche St. Crispinus und St. Crispinianus, Saarlouis-Lisdorf. Dazu zählen insbesondere die Pflege und der Unterhalt der MAYER-Orgel, die Veranstaltung kirchenmusikalischer Konzerte sowie die Förderung der Orgelakademie und des Orgel-Kompositionswettbewerbs."
           },
           {
             title: "§ 3 Gemeinnützigkeit",

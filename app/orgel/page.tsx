@@ -16,7 +16,7 @@ export default function OrgelPage() {
   const subtitle =
     lang === "en"
       ? "The Mayer organ in the Catholic church of St. Crispinus and Crispinianus Saarlouis-Lisdorf."
-      : "Die Mayer-Orgel in der Kath. Kirche Crispinus und Crispinianus Saarlouis-Lisdorf.";
+      : "Die MAYER-Orgel in der Kath. Pfarrkirche St. Crispinus und St. Crispinianus Saarlouis-Lisdorf.";
 
   const leadQuote =
     lang === "en"
@@ -102,7 +102,7 @@ export default function OrgelPage() {
                   <div className="text-[10px] uppercase tracking-[0.22em] text-gold-600">
                     {lang === "en"
                       ? "St. Crispinus and Crispinianus parish church"
-                      : "Pfarrkirche St. Crispinus und Crispinianus"}
+                      : "Pfarrkirche St. Crispinus und St. Crispinianus"}
                   </div>
                   <div className="mt-1 text-sm text-royal-800">
                     {lang === "en" ? "MAYER organ, new build 1987" : "MAYER-Orgel, Neubau 1987"}

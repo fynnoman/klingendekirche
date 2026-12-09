@@ -67,7 +67,7 @@ export const UI: Record<string, TR> = {
   "home.organ_title_a": { de: "Das Herzstück", en: "At the heart" },
   "home.organ_title_b": { de: "unseres Vereins.", en: "of our association." },
   "home.organ_lead": {
-    de: "Die große MAYER-Orgel der Pfarrkirche St. Crispinus und Crispinianus ist das klingende Zentrum unserer Arbeit. Erfahren Sie mehr über das Instrument, die Erweiterung um den Gregoriusbass 32′ und seine Geschichte.",
+    de: "Die große MAYER-Orgel der Pfarrkirche St. Crispinus und St. Crispinianus ist das klingende Zentrum unserer Arbeit. Erfahren Sie mehr über das Instrument, die Erweiterung um den Gregoriusbass 32′ und seine Geschichte.",
     en: "The great MAYER organ of St. Crispinus and Crispinianus parish church is the sounding centre of our work. Learn more about the instrument, the addition of the Gregoriusbass 32′ and its history."
   },
   "home.to_organ": { de: "Zur Orgel", en: "To the organ" },
@@ -100,7 +100,7 @@ export const UI: Record<string, TR> = {
   "home.view": { de: "Ansehen", en: "View" },
   "home.in_memoriam": { de: "In Gedenken", en: "In memoriam" },
   "home.founded_signature": {
-    de: "Förderverein Klingende Kirche",
+    de: "Förderverein „Klingende Kirche“",
     en: "Klingende Kirche Association"
   },
   "home.since": { de: "Seit", en: "Since" },

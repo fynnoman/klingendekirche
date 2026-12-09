@@ -24,7 +24,7 @@ export default function DatenschutzPage() {
           h1: "Allgemeiner Hinweis",
           p1: "Der Schutz Ihrer persönlichen Daten ist uns ein wichtiges Anliegen. Nachfolgend informieren wir Sie über die Verarbeitung Ihrer personenbezogenen Daten im Rahmen der Nutzung dieser Website.",
           h2: "Verantwortliche Stelle",
-          p2: "Förderverein Klingende Kirche Saarlouis-Lisdorf e.V., Anschrift siehe Impressum.",
+          p2: "Förderverein „Klingende Kirche“ Saarlouis-Lisdorf e.V., Anschrift siehe Impressum.",
           h3: "Kontaktaufnahme",
           p3: "Bei einer Kontaktaufnahme per E-Mail oder über das Kontaktformular werden Ihre Angaben zum Zwecke der Bearbeitung der Anfrage gespeichert. Eine Weitergabe an Dritte findet nicht statt.",
           h4: "Ihre Rechte",

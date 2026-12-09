@@ -44,7 +44,7 @@ export default function ImpressumPage() {
         <div className="container-rail prose-verein">
           <h2>{s.h1}</h2>
           <p>
-            Förderverein Klingende Kirche Saarlouis-Lisdorf e.V.
+            Förderverein „Klingende Kirche“ Saarlouis-Lisdorf e.V.
             <br />
             {SITE.address.street}
             <br />

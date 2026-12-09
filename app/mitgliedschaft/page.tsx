@@ -58,7 +58,7 @@ export default function MitgliedschaftPage() {
   const step1 =
     lang === "en"
       ? "Download and fill in the PDF “Membership declaration”."
-      : "PDF „Beitrittserklärung Förderverein Klingende Kirche“ speichern und ausfüllen.";
+      : "PDF „Beitrittserklärung Förderverein „Klingende Kirche““ speichern und ausfüllen.";
   const step2 =
     lang === "en"
       ? "Send it signed by post or e-mail to:"

@@ -14,7 +14,7 @@ const FIELDS: { key: string; label: string; placeholder?: string }[] = [
   { key: "address_chair_en", label: "Vorsitzender (EN)" },
   { key: "address_street", label: "Straße", placeholder: "Weißdornflur 9" },
   { key: "address_city", label: "PLZ, Ort", placeholder: "66740 Saarlouis-Lisdorf" },
-  { key: "church_name_de", label: "Kirche Name (DE)", placeholder: "Kath. Pfarrkirche St. Crispinus und Crispinianus" },
+  { key: "church_name_de", label: "Kirche Name (DE)", placeholder: "Kath. Pfarrkirche St. Crispinus und St. Crispinianus" },
   { key: "church_name_en", label: "Kirche Name (EN)" },
   { key: "church_street", label: "Kirche Straße" },
   { key: "church_city", label: "Kirche PLZ, Ort" },

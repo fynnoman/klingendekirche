@@ -24,17 +24,17 @@ export default function KirchePage() {
         }
       : {
           eyebrow: "Pfarrkirche",
-          title: "St. Crispinus und Crispinianus",
+          title: "St. Crispinus und St. Crispinianus",
           subtitle:
             "Die Lisdorfer Pfarrkirche, Heimat unserer Konzerte, Gottesdienste und der MAYER-Orgel.",
           h1: "Geschichte",
-          p1: "Die katholische Pfarrkirche St. Crispinus und Crispinianus ist das kirchenmusikalische und spirituelle Zentrum des Saarlouiser Stadtteils Lisdorf. Ihre Patrone, die römischen Schuhmacherbrüder Crispinus und Crispinianus, gelten als Schutzheilige der Schuhmacher und Lederarbeiter.",
+          p1: "Die katholische Pfarrkirche St. Crispinus und St. Crispinianus ist das kirchenmusikalische und spirituelle Zentrum des Saarlouiser Stadtteils Lisdorf. Ihre Patrone, die römischen Schuhmacherbrüder Crispinus und Crispinianus, gelten als Schutzheilige der Schuhmacher und Lederarbeiter.",
           h2: "Raum und Akustik",
           p2: "Der weite Kirchenraum bietet eine Akustik, die für Orgelmusik, Chorgesang und Instrumentalmusik gleichermaßen geeignet ist. Besonders das Pleno der neuen MAYER-Orgel entfaltet sich im Hauptschiff zu einem tragenden Klangkörper.",
           h3: "Besuch",
           p3: "Außerhalb der Gottesdienste ist die Kirche regelmäßig geöffnet. Für Führungen und Gruppen sprechen Sie uns gerne an. Unsere Konzerte finden in aller Regel im Hauptraum der Kirche statt.",
           cardEyebrow: "Pfarrkirche Lisdorf",
-          cardTitle: "St. Crispinus und Crispinianus",
+          cardTitle: "St. Crispinus und St. Crispinianus",
           addressLabel: "Adresse"
         };
 
@@ -85,7 +85,7 @@ export default function KirchePage() {
                     <div className="mt-2 text-sm text-neutral-700">
                       {lang === "en"
                         ? "Catholic parish church St. Crispinus and Crispinianus"
-                        : "Kath. Pfarrkirche St. Crispinus und Crispinianus"}
+                        : "Kath. Pfarrkirche St. Crispinus und St. Crispinianus"}
                       <br />
                       Großstraße · 66740 Saarlouis-Lisdorf
                     </div>

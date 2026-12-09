@@ -88,7 +88,7 @@ const STATIC_PAGES: StaticPage[] = [
       en: "MAYER organ Lisdorf"
     },
     snippet: {
-      de: "Die große MAYER-Orgel der Pfarrkirche St. Crispinus und Crispinianus.",
+      de: "Die große MAYER-Orgel der Pfarrkirche St. Crispinus und St. Crispinianus.",
       en: "The great MAYER organ of St. Crispinus and Crispinianus parish church."
     },
     category: { de: "Orgel", en: "Organ" },

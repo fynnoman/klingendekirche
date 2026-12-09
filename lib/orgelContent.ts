@@ -777,7 +777,7 @@ export const ORGEL_CONTENT: Record<string, OrgelChapter> = {
         },
         paragraphs: [
           {
-            de: "Die würdige und eindrucksvolle Orgelweihe durch Regionaldekan Albert André (Mitzelebranten waren Dechant Anton Heidger, Pfarrer Karl Detemple sowie die ehemaligen Lisdorfer Pfarrherren Alois Löw und Ernst Seiwert) erfolgte am 23. Oktober 1987 im Rahmen der Feierlichkeiten zum 1700. Todestag der Schutzpatrone der Pfarrkirche „St. Crispinus und Crispinianus“.",
+            de: "Die würdige und eindrucksvolle Orgelweihe durch Regionaldekan Albert André (Mitzelebranten waren Dechant Anton Heidger, Pfarrer Karl Detemple sowie die ehemaligen Lisdorfer Pfarrherren Alois Löw und Ernst Seiwert) erfolgte am 23. Oktober 1987 im Rahmen der Feierlichkeiten zum 1700. Todestag der Schutzpatrone der Pfarrkirche „St. Crispinus und St. Crispinianus“.",
             en: "The dignified and impressive consecration of the organ by regional dean Albert André (concelebrants were dean Anton Heidger, Pastor Karl Detemple and the former Lisdorf pastors Alois Löw and Ernst Seiwert) took place on 23 October 1987 during the celebrations of the 1700th anniversary of the deaths of the parish patrons “St. Crispinus and Crispinianus”."
           },
           {
