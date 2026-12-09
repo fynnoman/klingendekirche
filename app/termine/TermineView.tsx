@@ -41,6 +41,17 @@ export default function TermineView({
       ? "No concerts scheduled yet. New dates will be published here soon."
       : "Noch keine Konzerte geplant. Neue Termine werden hier bald veröffentlicht.";
 
+  const placeholderEyebrow =
+    lang === "en" ? "Annual programme 2027" : "Jahresprogramm 2027";
+  const placeholderTitle =
+    lang === "en"
+      ? "Annual programme 2027 follows shortly."
+      : "Jahresprogramm 2027 folgt in Kürze.";
+  const placeholderText =
+    lang === "en"
+      ? "The full programme for the anniversary season will be announced on 15 January 2027."
+      : "Die Bekanntmachung des Jahresprogramms 2027 erfolgt am 15. Januar 2027.";
+
   return (
     <>
       <PageHero eyebrow={eyebrow} title={title} subtitle={subtitle} />
@@ -71,6 +82,20 @@ export default function TermineView({
               ))}
             </div>
           )}
+
+          <FadeIn>
+            <div className="mt-10 rounded-2xl border border-royal-700/10 bg-cream-100/70 p-8 sm:p-10">
+              <div className="text-[11px] uppercase tracking-[0.18em] text-gold-600">
+                {placeholderEyebrow}
+              </div>
+              <h3 className="headline mt-2 text-xl font-medium text-royal-800 sm:text-2xl">
+                {placeholderTitle}
+              </h3>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-700">
+                {placeholderText}
+              </p>
+            </div>
+          </FadeIn>
         </div>
       </section>
 

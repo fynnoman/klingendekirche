@@ -29,16 +29,14 @@ export default function OrgelPage() {
           "When the Lisdorf organ was newly built in 1987 by the Hugo Mayer organ workshop in Heusweiler / Saar, it was particularly important to adapt the new instrument harmoniously to the baroque character of the church interior, so that a homogeneous unity and reciprocal relationship between space and organ would emerge.",
           "After extensive consideration an organ case with a baroque façade was designed, faithful to the great examples of the known masters. The swinging and ringing of the tones can already be anticipated from its very appearance.",
           "In the rich specification of 45 stops the different pipe families are variously represented. With great sensitivity the many ranks of pipes were matched to the acoustics of the church, producing a homogeneous overall sound that allows both the delicate soft voices and the powerful reed stops to unfold fully.",
-          "The organ is controlled from a console attached to the case through a mechanical wooden action, via thin wooden strips, trackers and squares.",
-          "The stop action, likewise equipped with mechanical drawstops, is complemented by three combination pedals, allowing the organist to call up the individual tonal colours for principals, mixtures and reeds with a single foot stroke.",
+          "The organ is played from a console attached to the case via a mechanical key and stop action with a combination system.",
           "The carvings of the organ façade were produced by the workshop of Martin Mrziglod, Tholey / Saar, and completed in 1992."
         ]
       : [
           "Bei dem Neubau der Lisdorfer Orgel im Jahre 1987 durch die Orgelbaufirma Hugo Mayer, Heusweiler / Saar galt es im Besonderen, das neue Orgelwerk harmonisch dem barocken Charakter des Innenraumes der Kirche so anzupassen, dass eine homogene Einheit und Wechselbeziehung zwischen Raum und Orgelwerk entsteht.",
           "Nach intensiven Überlegungen wurde ein Orgelgehäuse mit einem barocken Prospekt getreu dem großen Vorbild der bekannten Meister konzipiert. Das Schwingen und Klingen der Töne lässt sich schon beim Anblick erahnen.",
           "In der reichhaltigen Disposition mit 45 Registern sind die einzelnen Pfeifenfamilien vielfältig vertreten. Mit viel Einfühlungsvermögen gelang es, die vielen Pfeifenreihen der Akustik des Kirchenraumes anzupassen und somit einen homogenen Gesamtklang zu erhalten, der sowohl die feinen und zarten Stimmen als auch die kräftigen Rohrwerke zur vollen Entfaltung kommen lässt.",
-          "Traktiert wird die Orgel vom angebauten Spielschrank am Orgelgehäuse über eine mechanische Holztraktur, über dünne Holzleisten, den Abstrakten und Wellen.",
-          "Das ebenfalls mit mechanischen Manubrien ausgestattete Registerwerk wurde mit drei Kombinationstritten ausgerüstet, durch welche es dem Organisten ermöglicht wird, die einzelnen Klangfarben für Principale, Mixturen und Zungen mit einem Fußtritt abzurufen.",
+          "Die Orgel verfügt über eine mechanische Spiel- und Registertraktur mit Setzeranlage und wird vom angebauten Spielschrank am Orgelgehäuse bedient.",
           "Das Schnitzwerk des Orgelprospektes wurde durch die Werkstatt Martin Mrziglod, Tholey / Saar gefertigt und im Jahre 1992 vollendet."
         ];
 
@@ -124,6 +122,18 @@ export default function OrgelPage() {
                   <p key={i}>{p}</p>
                 ))}
               </div>
+
+              <p className="mt-5 text-[15px] leading-relaxed text-neutral-700">
+                {lang === "en" ? "The full specification is available as a PDF from Hugo Mayer Orgelbau: " : "Die vollständige Disposition finden Sie als PDF bei Hugo Mayer Orgelbau: "}
+                <a
+                  href="https://www.orgelbau-mayer.de/images/pdf/dispo_lisdorf.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gold-600 underline underline-offset-4 hover:text-gold-700"
+                >
+                  dispo_lisdorf.pdf
+                </a>
+              </p>
 
               <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-royal-700/10 bg-royal-700/10">
                 {ORGAN_FACTS.map((f, i) => (

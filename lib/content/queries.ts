@@ -133,7 +133,7 @@ export async function listAllGalleries(): Promise<GalleryRow[]> {
   const q = sql();
   const rows = (await q`
     SELECT * FROM galleries
-    ORDER BY sort_order ASC, date DESC NULLS LAST
+    ORDER BY date DESC NULLS LAST, sort_order ASC
   `) as Row[];
   return rows.map(mapGallery);
 }
@@ -143,7 +143,7 @@ export async function listPublicGalleries(): Promise<GalleryRow[]> {
   const rows = (await q`
     SELECT * FROM galleries
     WHERE archived = FALSE
-    ORDER BY sort_order ASC, date DESC NULLS LAST
+    ORDER BY date DESC NULLS LAST, sort_order ASC
   `) as Row[];
   return rows.map(mapGallery);
 }

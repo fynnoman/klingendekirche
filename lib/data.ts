@@ -338,7 +338,10 @@ export const ORGAN_FACTS: { label: TR; value: TR }[] = [
   },
   {
     label: { de: "Traktur", en: "Action" },
-    value: { de: "mechanische Holztraktur", en: "mechanical wooden action" }
+    value: {
+      de: "mechanische Spiel- und Registertraktur mit Setzeranlage",
+      en: "mechanical key and stop action with combination system"
+    }
   },
   {
     label: { de: "Orgelweihe", en: "Consecration" },
