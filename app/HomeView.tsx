@@ -28,6 +28,18 @@ export default function HomeView({
 
   return (
     <>
+      <section className="bg-cream-50 border-b border-royal-700/10">
+        <div className="container-xl py-10 sm:py-14">
+          <FadeIn>
+            <h1 className="display text-4xl leading-tight text-royal-900 sm:text-5xl">
+              {lang === "en" ? "Welcome to our new website!" : "Willkommen auf unserer neuen Website!"}
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-neutral-700 sm:text-lg">
+              {lang === "en" ? "Discover our concerts, learn more about our association and experience the diversity of church music." : "Entdecken Sie unsere Konzerte, erfahren Sie mehr über unseren Verein und erleben Sie die Vielfalt der Kirchenmusik."}
+            </p>
+          </FadeIn>
+        </div>
+      </section>
       {featured && (
         <section className="relative isolate overflow-hidden">
           <div className="absolute inset-0 -z-10 bg-cream-50">
@@ -65,11 +77,11 @@ export default function HomeView({
                     const first = parts[0];
                     const rest = parts.slice(1).join(" ");
                     return (
-                      <h1 className="display text-[clamp(44px,8vw,112px)] leading-[0.95] tracking-tight text-royal-900">
+                      <h2 className="display text-[clamp(44px,8vw,112px)] leading-[0.95] tracking-tight text-royal-900">
                         {first}
                         <br />
                         <span className="italic text-royal-700">{rest}</span>
-                      </h1>
+                      </h2>
                     );
                   })()}
                 </FadeIn>
