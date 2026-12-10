@@ -122,6 +122,12 @@ export default function Footer() {
             </Link>
           </div>
         </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 border-t border-royal-700/10 pt-6 text-xs text-neutral-500">
+          <span>{lang === "en" ? "Supported by Fylu Marketing" : "Begleitet von Fylu Marketing"}</span>
+          <a href="https://fylumarketing.de" target="_blank" rel="noopener noreferrer" aria-label="Fylu Marketing" className="transition-opacity hover:opacity-75">
+            <Image src="/logo-fylu.webp" alt="Fylu Marketing" width={120} height={40} className="h-7 w-auto object-contain" />
+          </a>
+        </div>
       </div>
     </footer>
   );
