@@ -1,4 +1,4 @@
-import { Resend } from "resend";
+import nodemailer, { type Transporter } from "nodemailer";
 import type { OrderRow } from "./types";
 import { formatEUR } from "./types";
 import { SITE } from "@/lib/data";
@@ -13,19 +13,33 @@ type EventMeta = {
 const SITE_URL = () =>
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://klingende-kirche.de";
 
-function resend(): Resend | null {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) {
-    console.warn("[tickets/mail] RESEND_API_KEY is not set, skipping mail");
+let cachedTransporter: Transporter | null = null;
+
+function smtpTransporter(): Transporter | null {
+  if (cachedTransporter) return cachedTransporter;
+  const host = process.env.SMTP_HOST;
+  const port = Number(process.env.SMTP_PORT ?? 465);
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  if (!host || !user || !pass) {
+    console.warn(
+      "[tickets/mail] SMTP_HOST / SMTP_USER / SMTP_PASS not fully set, skipping mail"
+    );
     return null;
   }
-  return new Resend(key);
+  cachedTransporter = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass }
+  });
+  return cachedTransporter;
 }
 
 function mailFrom() {
   return (
     process.env.MAIL_FROM ??
-    "Klingende Kirche <tickets@klingende-kirche.de>"
+    "Klingende Kirche <kontakt@fylumarketing.de>"
   );
 }
 
@@ -86,7 +100,7 @@ export async function sendOrderReceivedToCustomer(
   order: OrderRow,
   event: EventMeta
 ) {
-  const r = resend();
+  const r = smtpTransporter();
   if (!r) return;
   if (!order.buyer_email) return;
 
@@ -129,7 +143,7 @@ export async function sendOrderReceivedToCustomer(
     `
   );
 
-  await r.emails.send({
+  await r.sendMail({
     from: mailFrom(),
     to: order.buyer_email,
     replyTo: replyTo(),
@@ -157,7 +171,7 @@ export async function sendOrderReceivedToAdmin(
   order: OrderRow,
   event: EventMeta
 ) {
-  const r = resend();
+  const r = smtpTransporter();
   if (!r) return;
   const to = adminRecipient();
 
@@ -215,7 +229,7 @@ export async function sendOrderReceivedToAdmin(
       .filter(Boolean)
       .join(", ") || "—";
 
-  await r.emails.send({
+  await r.sendMail({
     from: mailFrom(),
     to,
     replyTo: order.buyer_email ?? replyTo(),
@@ -244,7 +258,7 @@ export async function sendPaymentConfirmedToCustomer(
   order: OrderRow,
   event: EventMeta
 ) {
-  const r = resend();
+  const r = smtpTransporter();
   if (!r) return;
   if (!order.buyer_email) return;
 
@@ -278,7 +292,7 @@ export async function sendPaymentConfirmedToCustomer(
     `
   );
 
-  await r.emails.send({
+  await r.sendMail({
     from: mailFrom(),
     to: order.buyer_email,
     replyTo: replyTo(),
@@ -303,7 +317,7 @@ export async function sendOrderCancelledToCustomer(
   order: OrderRow,
   event: EventMeta
 ) {
-  const r = resend();
+  const r = smtpTransporter();
   if (!r) return;
   if (!order.buyer_email) return;
 
@@ -334,7 +348,7 @@ export async function sendOrderCancelledToCustomer(
     `
   );
 
-  await r.emails.send({
+  await r.sendMail({
     from: mailFrom(),
     to: order.buyer_email,
     replyTo: replyTo(),
