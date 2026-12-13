@@ -149,8 +149,8 @@ export default function HomeView({
                   <div className="relative overflow-hidden rounded-[28px] border border-royal-700/10 bg-white shadow-plate">
                     <div className="relative aspect-[4/5]">
                       <Image
-                        src={featured.image_url ?? "/images/orgel/mayer-orgel-lisdorf.png"}
-                        alt={eventText(featured.title_de, featured.title_en, lang)}
+                        src="/images/orgel/mayer-orgel-lisdorf.png"
+                        alt="MAYER-Orgel Lisdorf"
                         fill
                         priority
                         sizes="(min-width: 1024px) 40vw, (min-width: 768px) 38vw, 90vw"
