@@ -25,10 +25,10 @@ export const SITE = {
   },
   church: {
     name: {
-      de: "Kath. Pfarrkirche St. Crispinus und St. Crispinianus",
-      en: "Catholic parish church St. Crispinus and Crispinianus"
+      de: "Kath. Kirche „St. Crispinus und St. Crispinianus“",
+      en: "Catholic church St. Crispinus and St. Crispinianus"
     } as TR,
-    street: "Großstraße",
+    street: "Kleinstraße 65",
     city: "66740 Saarlouis-Lisdorf"
   },
   bank: {
@@ -404,22 +404,31 @@ export const ORGEL_HISTORY: OrgelInfoItem[] = [
   }
 ];
 
-export const ORGEL_GALLERY: { caption: TR }[] = [
-  { caption: { de: "Skizze MAYER-Orgel 1987", en: "Sketch MAYER organ 1987" } },
+export const ORGEL_GALLERY: { caption: TR; src: string }[] = [
   {
-    caption: { de: "Intonateur Patrick Akroud", en: "Voicer Patrick Akroud" }
+    src: "/images/orgel/mayer-orgel-lisdorf.png",
+    caption: { de: "MAYER-Orgel in der Lisdorfer Pfarrkirche", en: "MAYER organ in the Lisdorf parish church" }
   },
   {
-    caption: {
-      de: "Orgelweihe am 25.10.1987",
-      en: "Consecration on 25 October 1987"
-    }
+    src: "/images/legacy/arc_120/prof_dubois_an_der_lisdorfer_mayer_orgel.jpg",
+    caption: { de: "Prof. Vincent Dubois an der Lisdorfer MAYER-Orgel", en: "Prof. Vincent Dubois at the Lisdorf MAYER organ" }
   },
   {
-    caption: { de: "MAYER-Orgel erbaut 1987", en: "MAYER organ built in 1987" }
+    src: "/images/legacy/arc_118/am_grossen_spieltisch.jpg",
+    caption: { de: "Am großen Spieltisch", en: "At the great console" }
   },
-  { caption: { de: "Spieltisch", en: "Console" } },
-  { caption: { de: "Blick zur Orgel", en: "View towards the organ" } }
+  {
+    src: "/images/legacy/arc_29/07_armin_lamar_an_der_mayer-orgel.jpg",
+    caption: { de: "Regionalkantor Armin Lamar an der MAYER-Orgel", en: "Regional cantor Armin Lamar at the MAYER organ" }
+  },
+  {
+    src: "/images/legacy/arc_37/03_christian_schmitt_an_der_lisdorfer_mayer_orgel.jpg",
+    caption: { de: "Christian Schmitt an der Lisdorfer MAYER-Orgel", en: "Christian Schmitt at the Lisdorf MAYER organ" }
+  },
+  {
+    src: "/images/legacy/arc_57/01_wayne_marshall.jpg",
+    caption: { de: "Wayne Marshall an der MAYER-Orgel", en: "Wayne Marshall at the MAYER organ" }
+  }
 ];
 
 export const NEW_MEMBERS_2026: string[] = [

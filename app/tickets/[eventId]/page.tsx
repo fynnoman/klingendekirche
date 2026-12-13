@@ -138,23 +138,9 @@ export default async function TicketBuyPage({
                               )}
                           </dd>
                         </div>
-                        <div>
-                          <dt className="text-[11px] uppercase tracking-wider text-neutral-500">
-                            Verfügbar
-                          </dt>
-                          <dd className="text-royal-800">
-                            {available} von {event.capacity} Plätzen
-                          </dd>
-                        </div>
                       </>
                     )}
                   </dl>
-
-                  {event.description_de && (
-                    <p className="mt-6 text-[13px] leading-relaxed text-neutral-700">
-                      {event.description_de}
-                    </p>
-                  )}
                 </div>
               </aside>
             )}

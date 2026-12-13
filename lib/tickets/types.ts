@@ -63,6 +63,8 @@ export type OrderStatus =
   | "failed"
   | "expired";
 
+export type DeliveryMethod = "post" | "box_office";
+
 export type OrderRow = {
   id: string;
   token: string;
@@ -73,6 +75,7 @@ export type OrderRow = {
   buyer_postal_code: string | null;
   buyer_city: string | null;
   buyer_phone: string | null;
+  delivery_method: DeliveryMethod;
   quantity: number;
   quantity_reduced: number;
   amount_cents: number;

@@ -27,12 +27,18 @@ export default async function PartnerPage() {
                   <div className="flex h-full flex-col rounded-2xl border border-royal-700/10 bg-white p-8 shadow-card">
                     <div className="flex flex-1 items-center justify-center">
                       <div className="relative h-20 w-full">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={p.logo_url}
-                          alt={p.name_de}
-                          className="absolute inset-0 h-full w-full object-contain"
-                        />
+                        {p.logo_url ? (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={p.logo_url}
+                            alt={p.name_de}
+                            className="absolute inset-0 h-full w-full object-contain"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center rounded-lg border border-dashed border-royal-700/15 bg-cream-50 px-4 text-center text-xs italic text-neutral-500">
+                            Logo folgt
+                          </div>
+                        )}
                       </div>
                     </div>
                     <div className="mt-6 border-t border-royal-700/10 pt-4">

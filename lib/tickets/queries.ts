@@ -236,6 +236,7 @@ export async function insertOrder(order: {
   buyerPostalCode: string | null;
   buyerCity: string | null;
   buyerPhone: string | null;
+  deliveryMethod: "post" | "box_office";
   quantity: number;
   quantityReduced?: number;
   amountCents: number;
@@ -248,12 +249,14 @@ export async function insertOrder(order: {
     INSERT INTO orders (
       id, token, event_id, buyer_name, buyer_email,
       buyer_street, buyer_postal_code, buyer_city, buyer_phone,
+      delivery_method,
       quantity, quantity_reduced,
       amount_cents, currency, status, stripe_session_id
     ) VALUES (
       ${order.id}, ${order.token}, ${order.eventId},
       ${order.buyerName}, ${order.buyerEmail},
       ${order.buyerStreet}, ${order.buyerPostalCode}, ${order.buyerCity}, ${order.buyerPhone},
+      ${order.deliveryMethod},
       ${order.quantity}, ${order.quantityReduced ?? 0},
       ${order.amountCents}, ${order.currency ?? "eur"}, ${order.status}, ${order.stripeSessionId ?? null}
     )

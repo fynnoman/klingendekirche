@@ -37,6 +37,10 @@ export async function POST(req: Request) {
   const city = str(body.city, 120);
   const phone = str(body.phone, 60);
 
+  const deliveryRaw = typeof body.deliveryMethod === "string" ? body.deliveryMethod : "";
+  const deliveryMethod: "post" | "box_office" =
+    deliveryRaw === "box_office" ? "box_office" : "post";
+
   const rawEmail =
     typeof body.email === "string" ? body.email.trim().slice(0, 200) : "";
   const buyerEmail = rawEmail ? rawEmail : null;
@@ -55,15 +59,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "invalid_fields" }, { status: 400 });
   }
 
-  if (
-    !eventId ||
-    !firstName ||
-    !lastName ||
-    !street ||
-    !postalCode ||
-    !city ||
-    !phone
-  ) {
+  if (!eventId || !firstName || !lastName || !phone) {
+    return NextResponse.json({ ok: false, error: "invalid_fields" }, { status: 400 });
+  }
+
+  if (deliveryMethod === "post" && (!street || !postalCode || !city)) {
     return NextResponse.json({ ok: false, error: "invalid_fields" }, { status: 400 });
   }
 
@@ -122,10 +122,11 @@ export async function POST(req: Request) {
       eventId,
       buyerName,
       buyerEmail,
-      buyerStreet: street,
-      buyerPostalCode: postalCode,
-      buyerCity: city,
+      buyerStreet: street || null,
+      buyerPostalCode: postalCode || null,
+      buyerCity: city || null,
       buyerPhone: phone,
+      deliveryMethod,
       quantity: totalQuantity,
       quantityReduced,
       amountCents,
@@ -147,10 +148,11 @@ export async function POST(req: Request) {
     event_id: eventId,
     buyer_name: buyerName,
     buyer_email: buyerEmail,
-    buyer_street: street,
-    buyer_postal_code: postalCode,
-    buyer_city: city,
+    buyer_street: street || null,
+    buyer_postal_code: postalCode || null,
+    buyer_city: city || null,
     buyer_phone: phone,
+    delivery_method: deliveryMethod,
     quantity: totalQuantity,
     quantity_reduced: quantityReduced,
     amount_cents: amountCents,
@@ -192,6 +194,8 @@ export async function POST(req: Request) {
     ok: true,
     orderId,
     token,
-    redirectUrl: `/tickets/erfolg?token=${encodeURIComponent(token)}`
+    amountCents,
+    deliveryMethod,
+    reference: orderId
   });
 }

@@ -15,8 +15,8 @@ export default function OrgelPage() {
   const eyebrow = lang === "en" ? "MAYER organ · Lisdorf" : "MAYER-Orgel · Lisdorf";
   const subtitle =
     lang === "en"
-      ? "The Mayer organ in the Catholic church of St. Crispinus and Crispinianus Saarlouis-Lisdorf."
-      : "Die MAYER-Orgel in der Kath. Pfarrkirche St. Crispinus und St. Crispinianus Saarlouis-Lisdorf.";
+      ? "The MAYER organ in the Catholic church St. Crispinus and St. Crispinianus Saarlouis-Lisdorf."
+      : "Die MAYER-Orgel in der Kath. Kirche „St. Crispinus und St. Crispinianus“, Saarlouis-Lisdorf.";
 
   const leadQuote =
     lang === "en"
@@ -180,30 +180,13 @@ export default function OrgelPage() {
               <FadeIn key={i} delay={(i % 3) * 0.06}>
                 <figure className="group overflow-hidden rounded-2xl border border-royal-700/10 bg-white shadow-card">
                   <div className="relative aspect-[4/3] overflow-hidden bg-royal-900/5">
-                    <div
-                      aria-hidden
-                      className="absolute inset-0"
-                      style={{
-                        backgroundImage:
-                          "radial-gradient(circle at 50% 40%, rgba(197,159,74,0.14), transparent 55%), repeating-linear-gradient(135deg, rgba(31,59,130,0.04) 0 10px, transparent 10px 20px)"
-                      }}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={g.src}
+                      alt={l(g.caption, lang)}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <svg
-                        aria-hidden
-                        width="36"
-                        height="36"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        className="text-royal-700/35"
-                      >
-                        <rect x="3" y="4" width="18" height="16" rx="2" />
-                        <circle cx="9" cy="10" r="2" />
-                        <path d="M21 17l-5-5L5 20" />
-                      </svg>
-                    </div>
                   </div>
                   <figcaption className="border-t border-royal-700/10 px-5 py-4">
                     <div className="text-[10px] uppercase tracking-[0.22em] text-gold-600">

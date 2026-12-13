@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { formatEUR } from "@/lib/tickets/types";
 import { SITE } from "@/lib/data";
 
@@ -19,6 +19,8 @@ type SubmitState =
 
 type Step = "form" | "bank";
 
+type DeliveryMethod = "post" | "box_office";
+
 export default function TicketBuyForm({
   eventId,
   eventTitle,
@@ -30,6 +32,7 @@ export default function TicketBuyForm({
   const maxTotal = Math.min(availableSeats, 8);
 
   const [step, setStep] = useState<Step>("form");
+  const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>("post");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [street, setStreet] = useState("");
@@ -42,20 +45,11 @@ export default function TicketBuyForm({
   const [agree, setAgree] = useState(false);
   const [state, setState] = useState<SubmitState>({ kind: "idle" });
 
+  const [confirmedOrderId, setConfirmedOrderId] = useState<string | null>(null);
+  const [confirmedToken, setConfirmedToken] = useState<string | null>(null);
+
   const totalCount = quantity + quantityReduced;
   const total = quantity * priceCents + quantityReduced * (priceReducedCents ?? 0);
-
-  // Verwendungszweck + Bestellkennzeichen clientseitig stabil generieren, damit
-  // der Kunde beim Überweisen den gleichen Wert sieht, der später in die DB
-  // geschrieben wird.
-  const reference = useMemo(() => {
-    const parts = [
-      lastName.trim() || "Besteller",
-      firstName.trim(),
-      eventTitle
-    ].filter(Boolean);
-    return parts.join(" · ").slice(0, 140);
-  }, [firstName, lastName, eventTitle]);
 
   function changeRegular(delta: number) {
     setQuantity((q) => {
@@ -74,9 +68,11 @@ export default function TicketBuyForm({
     });
   }
 
-  function goToBank(e: React.FormEvent) {
+  async function submitOrder(e: React.FormEvent) {
     e.preventDefault();
+    if (state.kind === "sending") return;
     setState({ kind: "idle" });
+
     if (!agree) {
       setState({ kind: "error", message: "Bitte den Datenschutzbestimmungen zustimmen." });
       return;
@@ -89,8 +85,11 @@ export default function TicketBuyForm({
       setState({ kind: "error", message: "Bitte Vor- und Nachname angeben." });
       return;
     }
-    if (!street.trim() || !postalCode.trim() || !city.trim()) {
-      setState({ kind: "error", message: "Bitte vollständige Adresse angeben." });
+    if (deliveryMethod === "post" && (!street.trim() || !postalCode.trim() || !city.trim())) {
+      setState({
+        kind: "error",
+        message: "Für den Postversand bitte vollständige Adresse angeben."
+      });
       return;
     }
     if (!phone.trim()) {
@@ -102,15 +101,7 @@ export default function TicketBuyForm({
       setState({ kind: "error", message: "Die E-Mail-Adresse ist ungültig." });
       return;
     }
-    setStep("bank");
-    // nach oben scrollen, damit die Bankdaten sichtbar sind
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  }
 
-  async function confirmPaid() {
-    if (state.kind === "sending") return;
     setState({ kind: "sending" });
     try {
       const res = await fetch("/api/checkout", {
@@ -125,6 +116,7 @@ export default function TicketBuyForm({
           city: city.trim(),
           phone: phone.trim(),
           email: email.trim() || null,
+          deliveryMethod,
           quantity,
           quantity_reduced: quantityReduced
         })
@@ -147,8 +139,13 @@ export default function TicketBuyForm({
         });
         return;
       }
-      window.location.href =
-        (data.redirectUrl as string) ?? "/tickets/erfolg";
+      setConfirmedOrderId((data.orderId as string) ?? null);
+      setConfirmedToken((data.token as string) ?? null);
+      setState({ kind: "idle" });
+      setStep("bank");
+      if (typeof window !== "undefined") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     } catch {
       setState({
         kind: "error",
@@ -157,20 +154,32 @@ export default function TicketBuyForm({
     }
   }
 
-  if (step === "bank") {
+  if (step === "bank" && confirmedOrderId) {
+    const reference = confirmedOrderId;
     return (
       <div className="space-y-6">
         <div>
-          <div className="eyebrow">Schritt 2 von 2</div>
+          <div className="eyebrow">Bestellung erfasst</div>
           <h2 className="display mt-3 text-3xl text-royal-800">
-            Bitte überweisen Sie den Betrag.
+            Vielen Dank, {firstName}.
           </h2>
-          <p className="mt-2 text-sm text-neutral-600">
-            Ihre Bestellung ist noch nicht erfasst. Überweisen Sie bitte den
-            Gesamtbetrag an unten stehendes Konto und drücken Sie anschließend
-            auf <span className="font-medium text-royal-800">„Bestellt"</span>.
-            Danach nehmen wir Ihre Bestellung auf und senden Ihnen die Karten
-            per Post zu.
+          <p className="mt-2 text-sm text-neutral-700">
+            Ihre Bestellung ist bei uns eingegangen und reserviert.
+            {deliveryMethod === "box_office" ? (
+              <>
+                {" "}
+                Bitte überweisen Sie den Gesamtbetrag an unten stehendes Konto.
+                Sobald die Zahlung eingegangen ist, sind die Karten an der
+                Abendkasse für Sie hinterlegt.
+              </>
+            ) : (
+              <>
+                {" "}
+                Bitte überweisen Sie den Gesamtbetrag an unten stehendes Konto.
+                Sobald die Zahlung eingegangen ist, senden wir Ihnen die Karten
+                per Post an die angegebene Adresse.
+              </>
+            )}
           </p>
         </div>
 
@@ -193,48 +202,37 @@ export default function TicketBuyForm({
 
             <dt className="text-neutral-500">Verwendungszweck</dt>
             <dd className="font-mono text-[13px]">{reference}</dd>
+
+            <dt className="text-neutral-500">Bestellnummer</dt>
+            <dd className="font-mono text-[13px]">{confirmedOrderId}</dd>
           </dl>
           <p className="mt-5 text-[13px] leading-relaxed text-neutral-600">
-            Bitte geben Sie den Verwendungszweck genau so an, damit wir Ihre
-            Zahlung Ihrer Bestellung zuordnen können.
+            Bitte geben Sie als Verwendungszweck ausschließlich die oben
+            genannte Bestellnummer an, damit wir Ihre Zahlung Ihrer Bestellung
+            zweifelsfrei zuordnen können.
           </p>
         </div>
 
-        {state.kind === "error" && (
-          <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[13.5px] text-amber-900">
-            {state.message}
-          </div>
+        {confirmedToken && (
+          <p className="text-[12px] leading-relaxed text-neutral-500">
+            Sie können Ihre Bestellung jederzeit unter{" "}
+            <a
+              href={`/bestellung/${confirmedToken}`}
+              className="underline underline-offset-2"
+            >
+              Bestellstatus
+            </a>{" "}
+            einsehen.
+          </p>
         )}
-
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={confirmPaid}
-            disabled={state.kind === "sending"}
-            className="btn-primary flex-1 disabled:cursor-not-allowed disabled:opacity-70"
-          >
-            {state.kind === "sending" ? "Sendet …" : "Bestellt"}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setState({ kind: "idle" });
-              setStep("form");
-            }}
-            disabled={state.kind === "sending"}
-            className="btn-ghost"
-          >
-            Zurück
-          </button>
-        </div>
       </div>
     );
   }
 
   return (
-    <form onSubmit={goToBank} className="space-y-6">
+    <form onSubmit={submitOrder} className="space-y-6">
       <div>
-        <div className="eyebrow">Schritt 1 von 2</div>
+        <div className="eyebrow">Kartenbestellung</div>
         <h2 className="display mt-3 text-3xl text-royal-800">
           Karten bestellen.
         </h2>
@@ -246,10 +244,28 @@ export default function TicketBuyForm({
               · Ermäßigt {formatEUR(priceReducedCents!, "de")}
             </>
           )}
-          . Die Karten werden nach Zahlungseingang per Post an Ihre Adresse
-          verschickt.
+          . Zahlung per Überweisung. Bankdaten erhalten Sie direkt nach
+          Abschluss der Bestellung.
         </p>
       </div>
+
+      <fieldset className="space-y-3">
+        <legend className="eyebrow">Zustellart</legend>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <DeliveryOption
+            label="Postversand"
+            description="Wir senden Ihnen die Karten nach Zahlungseingang per Post."
+            selected={deliveryMethod === "post"}
+            onSelect={() => setDeliveryMethod("post")}
+          />
+          <DeliveryOption
+            label="Abendkasse"
+            description="Karten liegen am Konzerttag für Sie bereit."
+            selected={deliveryMethod === "box_office"}
+            onSelect={() => setDeliveryMethod("box_office")}
+          />
+        </div>
+      </fieldset>
 
       <fieldset className="space-y-4">
         <legend className="eyebrow">Ihre Angaben</legend>
@@ -272,34 +288,40 @@ export default function TicketBuyForm({
               autoComplete="family-name"
             />
           </Field>
-          <Field label="Straße und Hausnummer*" className="sm:col-span-2">
-            <input
-              required
-              value={street}
-              onChange={(e) => setStreet(e.target.value)}
-              className="rounded-xl border border-royal-700/15 bg-white px-4 py-2.5 text-[14px] outline-none focus:border-gold-400"
-              autoComplete="street-address"
-            />
-          </Field>
-          <Field label="Postleitzahl*">
-            <input
-              required
-              value={postalCode}
-              onChange={(e) => setPostalCode(e.target.value)}
-              className="rounded-xl border border-royal-700/15 bg-white px-4 py-2.5 text-[14px] outline-none focus:border-gold-400"
-              autoComplete="postal-code"
-              inputMode="numeric"
-            />
-          </Field>
-          <Field label="Ort*">
-            <input
-              required
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              className="rounded-xl border border-royal-700/15 bg-white px-4 py-2.5 text-[14px] outline-none focus:border-gold-400"
-              autoComplete="address-level2"
-            />
-          </Field>
+
+          {deliveryMethod === "post" && (
+            <>
+              <Field label="Straße und Hausnummer*" className="sm:col-span-2">
+                <input
+                  required
+                  value={street}
+                  onChange={(e) => setStreet(e.target.value)}
+                  className="rounded-xl border border-royal-700/15 bg-white px-4 py-2.5 text-[14px] outline-none focus:border-gold-400"
+                  autoComplete="street-address"
+                />
+              </Field>
+              <Field label="Postleitzahl*">
+                <input
+                  required
+                  value={postalCode}
+                  onChange={(e) => setPostalCode(e.target.value)}
+                  className="rounded-xl border border-royal-700/15 bg-white px-4 py-2.5 text-[14px] outline-none focus:border-gold-400"
+                  autoComplete="postal-code"
+                  inputMode="numeric"
+                />
+              </Field>
+              <Field label="Ort*">
+                <input
+                  required
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  className="rounded-xl border border-royal-700/15 bg-white px-4 py-2.5 text-[14px] outline-none focus:border-gold-400"
+                  autoComplete="address-level2"
+                />
+              </Field>
+            </>
+          )}
+
           <Field label="Telefon*">
             <input
               required
@@ -379,17 +401,17 @@ export default function TicketBuyForm({
       )}
 
       <p className="text-[12px] leading-relaxed text-neutral-500">
-        Im nächsten Schritt sehen Sie unsere Bankdaten und den
-        Verwendungszweck. Ihre Bestellung ist erst dann verbindlich erfasst,
-        wenn Sie dort nach der Überweisung auf „Bestellt" klicken.
+        Mit dem Klick auf „Verbindlich bestellen" wird Ihre Bestellung bei uns
+        aufgenommen. Anschließend sehen Sie unsere Bankdaten und den
+        Verwendungszweck für die Überweisung.
       </p>
 
       <button
         type="submit"
-        disabled={totalCount < 1}
+        disabled={totalCount < 1 || state.kind === "sending"}
         className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70"
       >
-        Bestellen
+        {state.kind === "sending" ? "Sendet …" : "Verbindlich bestellen"}
       </button>
     </form>
   );
@@ -409,6 +431,46 @@ function Field({
       <span className="text-[12px] font-medium text-neutral-700">{label}</span>
       {children}
     </label>
+  );
+}
+
+function DeliveryOption({
+  label,
+  description,
+  selected,
+  onSelect
+}: {
+  label: string;
+  description: string;
+  selected: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      className={`rounded-xl border px-4 py-3 text-left transition ${
+        selected
+          ? "border-gold-400 bg-white shadow-card"
+          : "border-royal-700/15 bg-white/60 hover:border-gold-300"
+      }`}
+    >
+      <div className="flex items-center gap-2">
+        <span
+          className={`inline-flex h-4 w-4 items-center justify-center rounded-full border ${
+            selected ? "border-gold-500" : "border-royal-700/30"
+          }`}
+        >
+          {selected && <span className="h-2 w-2 rounded-full bg-gold-500" />}
+        </span>
+        <span className="text-[13.5px] font-semibold text-royal-800">
+          {label}
+        </span>
+      </div>
+      <p className="mt-1 text-[12px] leading-relaxed text-neutral-600">
+        {description}
+      </p>
+    </button>
   );
 }
 

@@ -105,8 +105,9 @@ export async function sendOrderReceivedToCustomer(
     </h1>
     <p style="font-size:15px;line-height:1.6;color:#333;">
       Wir haben Ihre Bestellung aufgenommen und prüfen nun den Zahlungseingang.
-      Sobald Ihre Überweisung bei uns eingegangen ist, senden wir Ihnen die
-      Karten per Post an die angegebene Adresse.
+      ${order.delivery_method === "box_office"
+        ? "Sobald Ihre Überweisung bei uns eingegangen ist, sind die Karten an der Abendkasse für Sie hinterlegt."
+        : "Sobald Ihre Überweisung bei uns eingegangen ist, senden wir Ihnen die Karten per Post an die angegebene Adresse."}
     </p>
 
     <div style="margin:24px 0;padding:20px 22px;border:1px solid rgba(197,159,74,0.3);background:#FFFEFA;border-radius:10px;">
@@ -137,8 +138,9 @@ export async function sendOrderReceivedToCustomer(
     text:
       `Vielen Dank, ${order.buyer_name}.\n\n` +
       `Wir haben Ihre Bestellung aufgenommen und prüfen den Zahlungseingang. ` +
-      `Sobald Ihre Überweisung bei uns eingegangen ist, senden wir Ihnen die ` +
-      `Karten per Post zu.\n\n` +
+      (order.delivery_method === "box_office"
+        ? `Sobald Ihre Überweisung bei uns eingegangen ist, sind die Karten an der Abendkasse für Sie hinterlegt.\n\n`
+        : `Sobald Ihre Überweisung bei uns eingegangen ist, senden wir Ihnen die Karten per Post zu.\n\n`) +
       `Konzert: ${event.title}\n` +
       `Datum: ${event.dateLabel}${event.time ? " · " + event.time : ""}\n` +
       `Ort: ${event.venue}\n` +
@@ -182,6 +184,7 @@ export async function sendOrderReceivedToAdmin(
         <tr><td style="padding:3px 0;color:#777;width:150px;">Konzert</td><td>${esc(event.title)}</td></tr>
         <tr><td style="padding:3px 0;color:#777;">Datum</td><td>${esc(event.dateLabel)}${event.time ? " · " + esc(event.time) : ""}</td></tr>
         <tr><td style="padding:3px 0;color:#777;">Besteller</td><td>${esc(order.buyer_name)}</td></tr>
+        <tr><td style="padding:3px 0;color:#777;">Zustellart</td><td style="font-weight:600;color:${order.delivery_method === "box_office" ? "#8a5a00" : "#0A1033"};">${order.delivery_method === "box_office" ? "Abendkasse (Abholung am Konzerttag)" : "Postversand"}</td></tr>
         ${order.buyer_street ? `<tr><td style="padding:3px 0;color:#777;">Adresse</td><td>${esc(order.buyer_street)}<br>${esc(order.buyer_postal_code ?? "")} ${esc(order.buyer_city ?? "")}</td></tr>` : ""}
         ${order.buyer_phone ? `<tr><td style="padding:3px 0;color:#777;">Telefon</td><td><a href="tel:${esc(order.buyer_phone)}" style="color:#141E4E;">${esc(order.buyer_phone)}</a></td></tr>` : ""}
         ${order.buyer_email ? `<tr><td style="padding:3px 0;color:#777;">E-Mail</td><td><a href="mailto:${esc(order.buyer_email)}" style="color:#141E4E;">${esc(order.buyer_email)}</a></td></tr>` : ""}
@@ -223,6 +226,7 @@ export async function sendOrderReceivedToAdmin(
       `Konzert: ${event.title}\n` +
       `Datum: ${event.dateLabel}\n` +
       `Besteller: ${order.buyer_name}\n` +
+      `Zustellart: ${order.delivery_method === "box_office" ? "Abendkasse (Abholung am Konzerttag)" : "Postversand"}\n` +
       `Adresse: ${address}\n` +
       `Telefon: ${order.buyer_phone ?? "—"}\n` +
       `E-Mail: ${order.buyer_email ?? "—"}\n` +
