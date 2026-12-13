@@ -30,6 +30,7 @@ type FormState = {
   description_en: string;
   category: EventCategory;
   image_url: string;
+  gallery_urls: string[];
   price_eur: string;
   price_reduced_eur: string;
   capacity: string;
@@ -53,6 +54,7 @@ function initialState(ev: EventRow | null): FormState {
       description_en: "",
       category: "Konzert",
       image_url: "",
+      gallery_urls: [],
       price_eur: "0.00",
       price_reduced_eur: "",
       capacity: "0",
@@ -74,6 +76,7 @@ function initialState(ev: EventRow | null): FormState {
     description_en: ev.description_en ?? "",
     category: ev.category,
     image_url: ev.image_url ?? "",
+    gallery_urls: ev.gallery_urls ?? [],
     price_eur: (ev.price_cents / 100).toFixed(2),
     price_reduced_eur:
       ev.price_reduced_cents && ev.price_reduced_cents > 0
@@ -90,9 +93,11 @@ export default function EventEditor({ initial, onClose }: Props) {
   const [form, setForm] = useState<FormState>(initialState(initial));
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadingGallery, setUploadingGallery] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [warning, setWarning] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const galleryInput = useRef<HTMLInputElement>(null);
 
   const isEdit = !!initial;
 
@@ -121,6 +126,53 @@ export default function EventEditor({ initial, onClose }: Props) {
     } finally {
       setUploading(false);
     }
+  }
+
+  async function uploadGalleryFiles(files: FileList) {
+    setUploadingGallery(true);
+    setError(null);
+    try {
+      const uploaded: string[] = [];
+      for (const file of Array.from(files)) {
+        const fd = new FormData();
+        fd.append("file", file);
+        const data = await adminFetch<{ ok: boolean; url: string }>(
+          "/api/admin/upload",
+          { method: "POST", body: fd }
+        );
+        if (data?.ok && data.url) uploaded.push(data.url);
+      }
+      if (uploaded.length === 0) {
+        setError("Upload fehlgeschlagen.");
+        return;
+      }
+      setForm((f) => ({
+        ...f,
+        gallery_urls: [...f.gallery_urls, ...uploaded].slice(0, 20)
+      }));
+    } catch (err) {
+      if (err instanceof AdminFetchError && err.status === 401) return;
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setUploadingGallery(false);
+    }
+  }
+
+  function removeGalleryImage(index: number) {
+    setForm((f) => ({
+      ...f,
+      gallery_urls: f.gallery_urls.filter((_, i) => i !== index)
+    }));
+  }
+
+  function moveGalleryImage(index: number, direction: -1 | 1) {
+    setForm((f) => {
+      const arr = [...f.gallery_urls];
+      const target = index + direction;
+      if (target < 0 || target >= arr.length) return f;
+      [arr[index], arr[target]] = [arr[target], arr[index]];
+      return { ...f, gallery_urls: arr };
+    });
   }
 
   async function save() {
@@ -165,6 +217,7 @@ export default function EventEditor({ initial, onClose }: Props) {
       description_en: form.description_en || null,
       category: form.category,
       image_url: form.image_url || null,
+      gallery_urls: form.gallery_urls,
       price_cents: Math.round(priceEur * 100),
       price_reduced_cents: priceReducedCents,
       capacity,
@@ -297,21 +350,31 @@ export default function EventEditor({ initial, onClose }: Props) {
               value={form.description_de}
               onChange={(e) => set("description_de", e.target.value)}
               required
-              rows={5}
-              className="input min-h-[120px]"
+              rows={8}
+              className="input min-h-[200px]"
+              placeholder="Dieser Text erscheint als Konzert-Vorbericht auf der Detailseite des Konzerts. Absätze durch Leerzeile trennen."
             />
+            <span className="text-[11px] text-neutral-500">
+              Erscheint auf /termine und auf der Detailseite des Konzerts. Absätze
+              durch Leerzeile trennen.
+            </span>
           </Field>
           <Field label="Beschreibung (Englisch)" className="mt-4">
             <textarea
               value={form.description_en}
               onChange={(e) => set("description_en", e.target.value)}
-              rows={5}
-              className="input min-h-[120px]"
+              rows={6}
+              className="input min-h-[150px]"
+              placeholder="Optional. Wird automatisch übersetzt, wenn leer."
             />
           </Field>
 
           {/* Bild */}
-          <h3 className="eyebrow mt-10 mb-4">Bild</h3>
+          <h3 className="eyebrow mt-10 mb-4">Hauptbild</h3>
+          <p className="mb-3 text-[12px] text-neutral-600">
+            Das Hauptbild erscheint auf der Startseite (wenn Highlight) und als
+            Kopfbild auf der Konzert-Detailseite.
+          </p>
           <div className="flex flex-wrap items-start gap-5">
             <div className="h-32 w-44 overflow-hidden rounded-xl border border-royal-700/10 bg-cream-100/70">
               {form.image_url ? (
@@ -356,6 +419,93 @@ export default function EventEditor({ initial, onClose }: Props) {
                 className="input"
               />
             </div>
+          </div>
+
+          {/* Galerie */}
+          <h3 className="eyebrow mt-10 mb-4">Weitere Bilder (Galerie)</h3>
+          <p className="mb-3 text-[12px] text-neutral-600">
+            Zusätzliche Bilder, die auf der Konzert-Detailseite unter der
+            Beschreibung als Galerie gezeigt werden. Reihenfolge per Pfeilen,
+            max. 20 Bilder.
+          </p>
+
+          <div className="space-y-4">
+            <div>
+              <button
+                type="button"
+                onClick={() => galleryInput.current?.click()}
+                disabled={uploadingGallery}
+                className="rounded-full border border-royal-700/15 bg-white px-4 py-2 text-[13px] font-semibold text-royal-800 transition hover:border-gold-300 disabled:opacity-60"
+              >
+                {uploadingGallery ? "Lade hoch …" : "Bilder hinzufügen (mehrere möglich)"}
+              </button>
+              <input
+                ref={galleryInput}
+                type="file"
+                multiple
+                accept="image/jpeg,image/png,image/webp,image/avif"
+                className="hidden"
+                onChange={(e) => {
+                  const files = e.target.files;
+                  if (files && files.length > 0) {
+                    uploadGalleryFiles(files);
+                    e.target.value = "";
+                  }
+                }}
+              />
+            </div>
+
+            {form.gallery_urls.length > 0 && (
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {form.gallery_urls.map((url, i) => (
+                  <li
+                    key={`${url}-${i}`}
+                    className="group relative overflow-hidden rounded-xl border border-royal-700/10 bg-white"
+                  >
+                    <div className="relative aspect-[4/3] bg-cream-100/70">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={url}
+                        alt={`Bild ${i + 1}`}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-1 border-t border-royal-700/10 px-2 py-1.5">
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => moveGalleryImage(i, -1)}
+                          disabled={i === 0}
+                          className="h-7 w-7 rounded-md border border-royal-700/10 bg-white text-[13px] text-royal-800 disabled:opacity-30"
+                          aria-label="Nach vorne"
+                        >
+                          ←
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => moveGalleryImage(i, 1)}
+                          disabled={i === form.gallery_urls.length - 1}
+                          className="h-7 w-7 rounded-md border border-royal-700/10 bg-white text-[13px] text-royal-800 disabled:opacity-30"
+                          aria-label="Nach hinten"
+                        >
+                          →
+                        </button>
+                      </div>
+                      <span className="text-[11px] font-medium text-neutral-500">
+                        {i + 1} / {form.gallery_urls.length}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => removeGalleryImage(i)}
+                        className="rounded-md border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-semibold text-rose-700 hover:bg-rose-100"
+                      >
+                        Entfernen
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           {/* Verkauf */}

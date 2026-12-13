@@ -106,6 +106,12 @@ function normalize(body: Record<string, unknown>): EventInput | { error: string 
     category,
     image_url:
       typeof body.image_url === "string" ? body.image_url.trim() || null : null,
+    gallery_urls: Array.isArray(body.gallery_urls)
+      ? (body.gallery_urls as unknown[])
+          .filter((u): u is string => typeof u === "string" && u.trim().length > 0)
+          .map((u) => u.trim())
+          .slice(0, 20)
+      : [],
     price_cents: Math.round(price),
     price_reduced_cents,
     capacity: Math.round(capacity),

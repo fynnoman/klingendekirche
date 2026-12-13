@@ -67,17 +67,24 @@ export default function EventCard({
         </div>
 
         <div className="flex flex-1 flex-col p-7">
-          <h3 className="display text-2xl leading-tight text-royal-800">{title}</h3>
+          <Link href={`/termine/${e.id}`} className="hover:text-gold-700">
+            <h3 className="display text-2xl leading-tight text-royal-800">{title}</h3>
+          </Link>
           {subtitle && (
             <p className="mt-2 text-[15px] italic text-neutral-600">{subtitle}</p>
           )}
           {description && (
-            <p className="mt-4 flex-1 text-sm leading-relaxed text-neutral-700">
+            <p className="mt-4 flex-1 line-clamp-4 text-sm leading-relaxed text-neutral-700">
               {description}
             </p>
           )}
-          <div className="mt-6 flex items-center justify-between border-t border-royal-700/10 pt-4 text-xs text-neutral-500">
-            <span className="truncate pr-3">{venue}</span>
+          <div className="mt-6 flex items-center justify-between gap-3 border-t border-royal-700/10 pt-4 text-xs text-neutral-500">
+            <Link
+              href={`/termine/${e.id}`}
+              className="font-semibold uppercase tracking-[0.18em] text-royal-700 transition hover:text-gold-600"
+            >
+              {lang === "en" ? "Details" : "Mehr erfahren"} →
+            </Link>
             <Link
               href={`/tickets/${e.id}`}
               className="shrink-0 font-semibold uppercase tracking-[0.18em] text-royal-700 transition group-hover:text-gold-600"
@@ -116,9 +123,11 @@ export default function EventCard({
             </span>
           )}
         </div>
-        <h3 className="headline mt-1.5 text-xl font-medium leading-snug text-royal-800 sm:text-2xl">
-          {title}
-        </h3>
+        <Link href={`/termine/${e.id}`} className="hover:text-gold-700">
+          <h3 className="headline mt-1.5 text-xl font-medium leading-snug text-royal-800 sm:text-2xl">
+            {title}
+          </h3>
+        </Link>
         {subtitle && (
           <p className="mt-1 text-sm italic text-neutral-600">{subtitle}</p>
         )}
@@ -127,14 +136,22 @@ export default function EventCard({
             {description}
           </p>
         )}
-        <div className="mt-3 flex items-center justify-between text-xs text-neutral-500">
-          <span>{venue}</span>
-          <Link
-            href={`/tickets/${e.id}`}
-            className="text-royal-700 opacity-80 transition group-hover:opacity-100"
-          >
-            {linkLabel} →
-          </Link>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-500">
+          <span className="truncate">{venue}</span>
+          <div className="flex items-center gap-4">
+            <Link
+              href={`/termine/${e.id}`}
+              className="text-royal-700 opacity-80 transition hover:opacity-100"
+            >
+              {lang === "en" ? "Details" : "Mehr"} →
+            </Link>
+            <Link
+              href={`/tickets/${e.id}`}
+              className="text-royal-700 opacity-80 transition group-hover:opacity-100"
+            >
+              {linkLabel} →
+            </Link>
+          </div>
         </div>
       </div>
     </article>

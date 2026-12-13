@@ -19,6 +19,7 @@ export type EventRow = {
   description_en: string | null;
   category: EventCategory;
   image_url: string | null;
+  gallery_urls: string[];
   price_cents: number;
   price_reduced_cents: number | null;
   capacity: number;
@@ -47,6 +48,7 @@ export type EventInput = {
   description_en?: string | null;
   category: EventCategory;
   image_url?: string | null;
+  gallery_urls?: string[];
   price_cents: number;
   price_reduced_cents?: number | null;
   capacity: number;

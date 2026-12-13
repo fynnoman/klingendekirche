@@ -22,9 +22,13 @@ function toIsoTimestamp(v: unknown): string | null {
 }
 
 function mapEventRow(r: Row): EventRow {
+  const gallery = Array.isArray(r.gallery_urls)
+    ? (r.gallery_urls as string[]).filter((s) => typeof s === "string")
+    : [];
   return {
     ...(r as unknown as EventRow),
     date: toIsoDate(r.date),
+    gallery_urls: gallery,
     created_at: toIsoTimestamp(r.created_at) ?? "",
     updated_at: toIsoTimestamp(r.updated_at) ?? ""
   };
@@ -104,7 +108,7 @@ export async function insertEvent(id: string, input: EventInput): Promise<EventR
     INSERT INTO events (
       id, title_de, title_en, subtitle_de, subtitle_en,
       date, time, venue_de, venue_en, description_de, description_en,
-      category, image_url, price_cents, price_reduced_cents,
+      category, image_url, gallery_urls, price_cents, price_reduced_cents,
       capacity, sale_active, highlight,
       archived, created_at, updated_at
     ) VALUES (
@@ -114,6 +118,7 @@ export async function insertEvent(id: string, input: EventInput): Promise<EventR
       ${input.venue_de}, ${input.venue_en ?? null},
       ${input.description_de}, ${input.description_en ?? null},
       ${input.category}, ${input.image_url ?? null},
+      ${input.gallery_urls ?? []},
       ${input.price_cents}, ${input.price_reduced_cents ?? null},
       ${input.capacity},
       ${input.sale_active}, ${input.highlight},
@@ -140,6 +145,7 @@ export async function updateEvent(id: string, input: EventInput): Promise<EventR
       description_en = ${input.description_en ?? null},
       category = ${input.category},
       image_url = ${input.image_url ?? null},
+      gallery_urls = ${input.gallery_urls ?? []},
       price_cents = ${input.price_cents},
       price_reduced_cents = ${input.price_reduced_cents ?? null},
       capacity = ${input.capacity},
