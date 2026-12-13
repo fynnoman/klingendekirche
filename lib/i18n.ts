@@ -48,8 +48,8 @@ export const UI: Record<string, TR> = {
   "footer.disclaimer": { de: "Disclaimer", en: "Disclaimer" },
   "footer.admin": { de: "Login", en: "Login" },
   "footer.about": {
-    de: "Der Förderverein pflegt seit 1993 die MAYER-Orgel der Lisdorfer Pfarrkirche und gestaltet ein kirchenmusikalisches Programm, das weit über das Saarland hinauswirkt.",
-    en: "Since 1993 the association has cared for the MAYER organ of the Lisdorf parish church and curates a sacred music programme that reaches far beyond the Saarland."
+    de: "Der Förderverein pflegt seit 1993 die MAYER-Orgel der Katholischen Kirche „St. Crispinus und St. Crispinianus\" Saarlouis-Lisdorf und gestaltet ein kirchenmusikalisches Programm, das weit über das Saarland hinauswirkt.",
+    en: "Since 1993 the association has cared for the MAYER organ of the Catholic church St. Crispinus and St. Crispinianus in Saarlouis-Lisdorf and curates a sacred music programme that reaches far beyond the Saarland."
   },
   "footer.email_label": { de: "E-Mail", en: "Email" },
 
@@ -67,8 +67,8 @@ export const UI: Record<string, TR> = {
   "home.organ_title_a": { de: "Das Herzstück", en: "At the heart" },
   "home.organ_title_b": { de: "unseres Vereins.", en: "of our association." },
   "home.organ_lead": {
-    de: "Die große MAYER-Orgel der Pfarrkirche St. Crispinus und St. Crispinianus ist das klingende Zentrum unserer Arbeit. Erfahren Sie mehr über das Instrument, die Erweiterung um den Gregoriusbass 32′ und seine Geschichte.",
-    en: "The great MAYER organ of St. Crispinus and Crispinianus parish church is the sounding centre of our work. Learn more about the instrument, the addition of the Gregoriusbass 32′ and its history."
+    de: "Die große MAYER-Orgel der Katholischen Kirche „St. Crispinus und St. Crispinianus\" Saarlouis-Lisdorf ist das klingende Zentrum unserer Arbeit. Erfahren Sie mehr über das Instrument, die Erweiterung um den Gregoriusbass 32′ und seine Geschichte.",
+    en: "The great MAYER organ of the Catholic church St. Crispinus and St. Crispinianus in Saarlouis-Lisdorf is the sounding centre of our work. Learn more about the instrument, the addition of the Gregoriusbass 32′ and its history."
   },
   "home.to_organ": { de: "Zur Orgel", en: "To the organ" },
   "home.about_association": { de: "Über den Verein", en: "About the association" },
@@ -79,8 +79,8 @@ export const UI: Record<string, TR> = {
     en: "of the Klingende Kirche."
   },
   "home.membership_lead": {
-    de: "Unser Verein lebt von 288 Freundinnen und Freunden der Kirchenmusik. Schon ab 2,50 € im Monat tragen Sie die Konzerte, die Orgelakademie und die Pflege der MAYER-Orgel mit.",
-    en: "Our association is carried by 288 friends of sacred music. From as little as 2.50 € per month you support the concerts, the organ academy and the care of the MAYER organ."
+    de: "Unser Verein lebt von 297 Freundinnen und Freunden der Kirchenmusik. Schon ab 2,50 € im Monat tragen Sie die Konzerte, die Orgelakademie und die Pflege der MAYER-Orgel mit.",
+    en: "Our association is carried by 297 friends of sacred music. From as little as 2.50 € per month you support the concerts, the organ academy and the care of the MAYER organ."
   },
   "home.become_member": { de: "Mitglied werden", en: "Become a member" },
   "home.pdf_declaration": {

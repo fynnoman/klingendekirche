@@ -101,8 +101,8 @@ export default function OrgelPage() {
                 <div className="border-t border-royal-700/10 bg-cream-50 px-6 py-4">
                   <div className="text-[10px] uppercase tracking-[0.22em] text-gold-600">
                     {lang === "en"
-                      ? "St. Crispinus and Crispinianus parish church"
-                      : "Pfarrkirche St. Crispinus und St. Crispinianus"}
+                      ? "Catholic church St. Crispinus and St. Crispinianus"
+                      : "Kath. Kirche „St. Crispinus und St. Crispinianus\""}
                   </div>
                   <div className="mt-1 text-sm text-royal-800">
                     {lang === "en" ? "MAYER organ, new build 1987" : "MAYER-Orgel, Neubau 1987"}

@@ -103,7 +103,7 @@ export default async function KontaktPage() {
                     {churchCity}
                   </div>
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Kath.+Pfarrkirche+St.+Crispinus+und+Crispinianus+Saarlouis-Lisdorf"
+                    href="https://www.google.com/maps/search/?api=1&query=Katholische+Kirche+St.+Crispinus+und+St.+Crispinianus+Saarlouis-Lisdorf"
                     target="_blank"
                     rel="noreferrer"
                     className="mt-5 inline-flex items-center gap-2 rounded-full bg-gold-400 px-5 py-2.5 text-sm font-medium text-royal-800 transition hover:bg-gold-300"

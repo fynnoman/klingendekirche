@@ -407,7 +407,7 @@ export const ORGEL_HISTORY: OrgelInfoItem[] = [
 export const ORGEL_GALLERY: { caption: TR; src: string }[] = [
   {
     src: "/images/orgel/mayer-orgel-lisdorf.png",
-    caption: { de: "MAYER-Orgel in der Lisdorfer Pfarrkirche", en: "MAYER organ in the Lisdorf parish church" }
+    caption: { de: "MAYER-Orgel in der Kath. Kirche „St. Crispinus und St. Crispinianus\" Saarlouis-Lisdorf", en: "MAYER organ in the Catholic church St. Crispinus and St. Crispinianus in Saarlouis-Lisdorf" }
   },
   {
     src: "/images/legacy/arc_120/prof_dubois_an_der_lisdorfer_mayer_orgel.jpg",
