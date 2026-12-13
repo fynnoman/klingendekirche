@@ -262,16 +262,28 @@ export default function GalleryEditor() {
             </div>
           </details>
 
-          <AdminImageUpload
-            label="Titelbild (Thumbnail in der Übersicht)"
-            folder="galleries"
-            value={editing.cover_url}
-            onChange={(url) => set("cover_url", url)}
-          />
+          <div className="rounded-xl border border-gold-300/60 bg-gold-50/40 p-4">
+            <AdminImageUpload
+              label="HAUPTBILD · erscheint als Vorschau in der Übersicht und oben auf der Detailseite"
+              folder="galleries"
+              value={editing.cover_url}
+              onChange={(url) => set("cover_url", url)}
+            />
+            {!editing.cover_url && (
+              <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] text-amber-900">
+                Achtung: ohne Hauptbild erscheint der Beitrag ohne Vorschau in der Übersicht.
+              </div>
+            )}
+          </div>
 
           <div>
-            <div className="mb-2 text-[12px] font-medium text-neutral-700">
-              Weitere Bilder für die Galerie (werden auf der Detailseite als Swipe-Galerie angezeigt)
+            <div className="mb-1 text-[12px] font-semibold text-royal-800">
+              WEITERE BILDER · Galerie auf der Detailseite
+            </div>
+            <div className="mb-3 text-[11.5px] text-neutral-600">
+              Diese Bilder sind unabhängig vom Hauptbild. Sie erscheinen unten auf
+              der Detailseite als Bilderstrecke. Zum Tauschen eines Bildes: zuerst
+              Entfernen, dann neues hinzufügen.
             </div>
             <div className="space-y-3">
               {editing.images.map((img, i) => (
@@ -441,6 +453,7 @@ export default function GalleryEditor() {
         <table className="w-full text-[13px]">
           <thead>
             <tr className="bg-cream-100/70 text-left text-[11px] font-semibold uppercase tracking-wider text-neutral-600">
+              <th className="px-4 py-3">Bild</th>
               <th className="px-4 py-3">Datum</th>
               <th className="px-4 py-3">Titel</th>
               <th className="px-4 py-3">Status</th>
@@ -450,20 +463,34 @@ export default function GalleryEditor() {
           <tbody>
             {loading && (
               <tr>
-                <td colSpan={4} className="px-4 py-8 text-center text-neutral-500">
+                <td colSpan={5} className="px-4 py-8 text-center text-neutral-500">
                   Lädt …
                 </td>
               </tr>
             )}
             {!loading && items.length === 0 && (
               <tr>
-                <td colSpan={4} className="px-4 py-8 text-center text-neutral-500">
+                <td colSpan={5} className="px-4 py-8 text-center text-neutral-500">
                   Noch keine Beiträge.
                 </td>
               </tr>
             )}
             {items.map((g) => (
               <tr key={g.id} className="border-t border-royal-700/8 align-top">
+                <td className="px-4 py-3">
+                  {g.cover_url ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={g.cover_url}
+                      alt=""
+                      className="h-10 w-14 rounded-md object-cover"
+                    />
+                  ) : (
+                    <span className="inline-flex h-10 w-14 items-center justify-center rounded-md border border-dashed border-amber-300 bg-amber-50 text-[10px] font-semibold text-amber-700">
+                      fehlt
+                    </span>
+                  )}
+                </td>
                 <td className="px-4 py-3 whitespace-nowrap text-neutral-600">
                   {g.date ?? "—"}
                 </td>
