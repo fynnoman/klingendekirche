@@ -76,9 +76,9 @@ function layout(title: string, bodyHtml: string) {
 </head>
 <body style="margin:0;background:#FDFBF6;font-family:Inter,Arial,sans-serif;color:#111;">
   <div style="max-width:620px;margin:0 auto;padding:36px 24px;">
-    <div style="font-family:'Instrument Serif','Cormorant Garamond',Georgia,serif;font-size:28px;letter-spacing:-0.01em;color:#141E4E;">
+    <div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:400;letter-spacing:-0.005em;color:#141E4E;">
       Klingende Kirche<br>
-      <span style="font-style:italic;color:#C59F4A;font-size:18px;letter-spacing:0.2em;text-transform:uppercase;">Saarlouis-Lisdorf</span>
+      <span style="color:#C59F4A;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;font-family:Inter,Arial,sans-serif;">Saarlouis-Lisdorf</span>
     </div>
     <div style="height:1px;background:#C59F4A;opacity:0.3;margin:24px 0;"></div>
     ${bodyHtml}
@@ -114,14 +114,13 @@ export async function sendOrderReceivedToCustomer(
   const html = layout(
     "Ihre Bestellung",
     `
-    <h1 style="font-family:'Instrument Serif',Georgia,serif;font-size:32px;margin:0 0 8px 0;color:#0A1033;">
+    <h1 style="font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:500;margin:0 0 8px 0;color:#0A1033;">
       Vielen Dank, ${esc(order.buyer_name)}.
     </h1>
     <p style="font-size:15px;line-height:1.6;color:#333;">
-      Wir haben Ihre Bestellung aufgenommen und prüfen nun den Zahlungseingang.
       ${order.delivery_method === "box_office"
-        ? "Sobald Ihre Überweisung bei uns eingegangen ist, sind die Karten an der Abendkasse für Sie hinterlegt."
-        : "Sobald Ihre Überweisung bei uns eingegangen ist, senden wir Ihnen die Karten per Post an die angegebene Adresse."}
+        ? "Die Karte(n) liegen auf Ihren Namen reserviert zur Abholung und Bezahlung an der Tageskasse bereit."
+        : "Wir haben Ihre Bestellung aufgenommen und prüfen nun den Zahlungseingang. Sobald Ihre Überweisung bei uns eingegangen ist, senden wir Ihnen die Karten per Post an die angegebene Adresse."}
     </p>
 
     <div style="margin:24px 0;padding:20px 22px;border:1px solid rgba(197,159,74,0.3);background:#FFFEFA;border-radius:10px;">
@@ -137,8 +136,7 @@ export async function sendOrderReceivedToCustomer(
     </div>
 
     <p style="font-size:14px;color:#555;line-height:1.6;margin-top:24px;">
-      Herzlichen Dank für Ihre Unterstützung.<br>
-      Ihr Förderverein „Klingende Kirche“
+      Herzlichen Dank für Ihre Unterstützung. Wir freuen uns auf Ihren Konzertbesuch.
     </p>
     `
   );
@@ -151,10 +149,9 @@ export async function sendOrderReceivedToCustomer(
     html,
     text:
       `Vielen Dank, ${order.buyer_name}.\n\n` +
-      `Wir haben Ihre Bestellung aufgenommen und prüfen den Zahlungseingang. ` +
       (order.delivery_method === "box_office"
-        ? `Sobald Ihre Überweisung bei uns eingegangen ist, sind die Karten an der Abendkasse für Sie hinterlegt.\n\n`
-        : `Sobald Ihre Überweisung bei uns eingegangen ist, senden wir Ihnen die Karten per Post zu.\n\n`) +
+        ? `Die Karte(n) liegen auf Ihren Namen reserviert zur Abholung und Bezahlung an der Tageskasse bereit.\n\n`
+        : `Wir haben Ihre Bestellung aufgenommen und prüfen den Zahlungseingang. Sobald Ihre Überweisung bei uns eingegangen ist, senden wir Ihnen die Karten per Post zu.\n\n`) +
       `Konzert: ${event.title}\n` +
       `Datum: ${event.dateLabel}${event.time ? " · " + event.time : ""}\n` +
       `Ort: ${event.venue}\n` +
@@ -186,7 +183,7 @@ export async function sendOrderReceivedToAdmin(
   const html = layout(
     "Neue Bestellung",
     `
-    <h1 style="font-family:'Instrument Serif',Georgia,serif;font-size:28px;margin:0 0 8px 0;color:#0A1033;">
+    <h1 style="font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:500;margin:0 0 8px 0;color:#0A1033;">
       Neue Bestellung eingegangen.
     </h1>
     <p style="font-size:14.5px;line-height:1.6;color:#333;">
@@ -266,7 +263,7 @@ export async function sendPaymentConfirmedToCustomer(
   const html = layout(
     "Zahlung erhalten",
     `
-    <h1 style="font-family:'Instrument Serif',Georgia,serif;font-size:30px;margin:0 0 8px 0;color:#0A1033;">
+    <h1 style="font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:500;margin:0 0 8px 0;color:#0A1033;">
       Wir haben Ihre Zahlung erhalten.
     </h1>
     <p style="font-size:15px;line-height:1.6;color:#333;">
@@ -286,8 +283,7 @@ export async function sendPaymentConfirmedToCustomer(
     </div>
 
     <p style="font-size:14px;color:#555;line-height:1.6;margin-top:24px;">
-      Wir freuen uns auf Ihren Besuch.<br>
-      Ihr Förderverein „Klingende Kirche“
+      Wir freuen uns auf Ihren Konzertbesuch.
     </p>
     `
   );
@@ -324,7 +320,7 @@ export async function sendOrderCancelledToCustomer(
   const html = layout(
     "Bestellung abgesagt",
     `
-    <h1 style="font-family:'Instrument Serif',Georgia,serif;font-size:28px;margin:0 0 10px 0;color:#0A1033;">
+    <h1 style="font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:500;margin:0 0 10px 0;color:#0A1033;">
       Ihre Bestellung wurde abgesagt.
     </h1>
     <p style="font-size:15px;line-height:1.6;color:#333;">

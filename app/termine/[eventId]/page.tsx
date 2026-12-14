@@ -57,14 +57,14 @@ export default async function EventDetailPage({
               {event.image_url && (
                 <FadeIn>
                   <div className="relative mb-10 overflow-hidden rounded-3xl border border-royal-700/10 bg-cream-100/70 shadow-plate">
-                    <div className="relative aspect-[4/3]">
+                    <div className="relative aspect-[3/4] sm:aspect-[4/5]">
                       <Image
                         src={event.image_url}
                         alt={event.title_de}
                         fill
                         priority
                         sizes="(min-width: 768px) 55vw, 100vw"
-                        className="object-cover"
+                        className="object-contain"
                       />
                     </div>
                   </div>
@@ -159,13 +159,13 @@ export default async function EventDetailPage({
                 {gallery.map((url, i) => (
                   <FadeIn key={`${url}-${i}`} delay={(i % 3) * 0.05}>
                     <figure className="overflow-hidden rounded-2xl border border-royal-700/10 bg-white shadow-card">
-                      <div className="relative aspect-[4/3] overflow-hidden bg-cream-100/70">
+                      <div className="relative aspect-[3/4] overflow-hidden bg-cream-100/70">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={url}
                           alt={`${event.title_de} · Bild ${i + 1}`}
                           loading="lazy"
-                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+                          className="absolute inset-0 h-full w-full object-contain transition-transform duration-500 hover:scale-[1.02]"
                         />
                       </div>
                     </figure>
