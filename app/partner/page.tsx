@@ -13,7 +13,7 @@ export default async function PartnerPage() {
       <PageHero
         eyebrow="Netzwerk"
         title="Partner und Förderer"
-        subtitle="Unser Programm lebt von einem starken Netzwerk aus Kommune, Kirche, Kultur und Handwerk."
+        subtitle="Unser ehrenamtliches Engagement wird von einem starken Netzwerk aus Kommune, Kirche, Kultur, Unternehmen, Handwerk und sonstigen Institutionen unterstützt."
       />
 
       <section className="py-16">
@@ -21,12 +21,12 @@ export default async function PartnerPage() {
           {partners.length === 0 ? (
             <p className="text-neutral-600">Partner werden bald hier erscheinen.</p>
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {partners.map((p, i) => (
                 <FadeIn key={p.id} delay={(i % 3) * 0.06}>
                   <div className="flex h-full flex-col rounded-2xl border border-royal-700/10 bg-white p-8 shadow-card">
                     <div className="flex flex-1 items-center justify-center">
-                      <div className="relative h-20 w-full">
+                      <div className="relative h-32 w-full sm:h-36">
                         {p.logo_url ? (
                           /* eslint-disable-next-line @next/next/no-img-element */
                           <img
@@ -45,7 +45,7 @@ export default async function PartnerPage() {
                       <div className="text-[11px] uppercase tracking-[0.18em] text-gold-600">
                         Partner
                       </div>
-                      <div className="headline mt-1 text-base text-royal-800">
+                      <div className="headline mt-1 text-lg text-royal-800">
                         {p.website_url ? (
                           <a
                             href={p.website_url}
@@ -74,14 +74,19 @@ export default async function PartnerPage() {
           <FadeIn>
             <div className="mt-16 rounded-3xl border border-royal-700/10 bg-cream-100/70 p-8 sm:p-10">
               <h3 className="headline text-xl text-royal-800">
-                Werden Sie Partner der Klingenden Kirche
+                Werden auch Sie Partner der Klingenden Kirche!
               </h3>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-700">
-                Als Unternehmen, Stiftung oder Institution können Sie unser Programm
-                gezielt unterstützen. Von Konzertpatenschaften über Druckkosten bis
-                zu einzelnen Projekten der Orgelakademie oder des
-                Kompositionswettbewerbs finden wir gemeinsam ein passendes
-                Engagement.
+                Als Unternehmen, Stiftung oder Institution können Sie unsere
+                kirchenmusikalische Arbeit gezielt unterstützen. Von
+                Konzertpatenschaften bis zur finanziellen Unterstützung unserer
+                hochkarätigen internationalen Veranstaltungen, wie der
+                Europäischen Orgelakademie oder des Orgel-Kompositionswettbewerbes
+                finden wir gemeinsam ein passendes Engagement.
+              </p>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-700">
+                Diese patenschaftliche Förderung ist mit einem individuell zu
+                vereinbarenden Jahresbeitrag möglich und gilt bis auf Widerruf.
               </p>
               <div className="mt-6 flex flex-col gap-3 text-base text-royal-800 sm:flex-row sm:items-center sm:gap-8">
                 <a

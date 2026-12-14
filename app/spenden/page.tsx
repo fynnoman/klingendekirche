@@ -28,7 +28,7 @@ export default function SpendenPage() {
           "Of course a donation is also possible without membership. Simply use the bank details below. For donations above 300 € we are happy to issue a donation receipt on request."
         ]
       : [
-          "Der Förderverein „Klingende Kirche“ engagiert sich seit 1993 für die Kirchenmusik in Saarlouis-Lisdorf. Unsere Konzerte, die Pflege der Orgel und die Nachwuchsförderung im Rahmen der Europäischen Orgelakademie sind nur mit der Hilfe von Freundinnen und Freunden möglich, die uns finanziell begleiten.",
+          "Der Förderverein „Klingende Kirche\" engagiert sich seit 1993 für eine anspruchsvolle Kirchenmusik in Saarlouis-Lisdorf. Unsere Konzerte, die Pflege der Orgel, die Durchführungen der Internationalen Orgel-Kompositionswettbewerbe und die Nachwuchsförderung im Rahmen der Europäischen Orgelakademien sind nur mit der Hilfe von Unternehmen, Institutionen, Mitgliederinnen und Mitgliedern möglich, die uns dabei finanziell begleiten.",
           "Spenden ergänzen die Mitgliedsbeiträge und fließen unmittelbar in unser musikalisches Programm. Jeder Betrag zählt, ob als einmalige Zuwendung oder als regelmäßige Unterstützung.",
           "Eine Spende ist selbstverständlich auch ohne Mitgliedschaft möglich. Nutzen Sie dafür einfach die nachstehende Kontoverbindung. Für Zuwendungen ab 300 € stellen wir Ihnen auf Wunsch gerne eine Spendenbescheinigung aus."
         ];
@@ -44,9 +44,10 @@ export default function SpendenPage() {
           "Programme booklets, musical scores and artistic fees"
         ]
       : [
-          "Konzerte und Kirchenmusik in St. Crispinus und St. Crispinianus",
-          "Erhalt und Pflege der Orgel",
+          "Konzerte in der Katholischen Kirche „St. Crispinus und St. Crispinianus\"",
+          "Erhalt und Pflege der MAYER-Orgel",
           "Europäische Orgelakademie und Nachwuchsförderung",
+          "Internationaler Orgel-Kompositionswettbewerb zur Förderung junger Komponisten",
           "Programmhefte, Noten und Honorare für Künstlerinnen und Künstler"
         ];
 
