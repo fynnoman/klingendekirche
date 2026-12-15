@@ -41,8 +41,8 @@ export const SITE = {
     bic: "KRSADE55XXX"
   },
   foundedYear: 1993,
-  members: 288,
-  concertsSince1993: 240
+  members: 297,
+  concertsSince1993: 253
 };
 
 export const NAV: { labelKey: string; href: string }[] = [
@@ -334,7 +334,7 @@ export const ORGAN_FACTS: { label: TR; value: TR }[] = [
   },
   {
     label: { de: "Register", en: "Stops" },
-    value: { de: "45", en: "45" }
+    value: { de: "46", en: "46" }
   },
   {
     label: { de: "Traktur", en: "Action" },
