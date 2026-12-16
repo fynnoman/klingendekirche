@@ -4,7 +4,9 @@ const nextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "www.klingende-kirche.de" }
+      { protocol: "https", hostname: "www.klingende-kirche.de" },
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
+      { protocol: "https", hostname: "*.blob.vercel-storage.com" }
     ]
   }
 };
